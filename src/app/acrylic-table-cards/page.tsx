@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { ApplicationTemplate } from "@/components/ApplicationTemplate";
-import { SITE } from "@/data/site";
+import { buildPageSeo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Acrylic Table Cards, Menus & Tickets",
-  description: "Custom UV and silk-screen printed acrylic table cards, QR menu holders, and commemorative tickets from 20 pieces.",
-  alternates: { canonical: `${SITE.domain}/acrylic-table-cards` },
-};
+export const metadata: Metadata = buildPageSeo({
+  title: "Acrylic Table Cards, Menus & VIP Passes",
+  description:
+    "Custom UV and silk-screen printed acrylic hospitality table numbers, QR menu holders & commemorative VIP tickets from 20 pieces.",
+  canonicalPath: "/acrylic-table-cards",
+  imagePath: "/media/products/custom-pvc-acrylic-countertop-tray-collection.webp",
+});
 
 export default function Page() {
   return <ApplicationTemplate slug="acrylic-table-cards" />;

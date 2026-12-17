@@ -32,21 +32,37 @@ export function CategoryTemplate({
       (slug === "display-signage" && (p.material === "Acrylic (PMMA)" || p.material === "PVC Foam Board"))
   );
 
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: `${category.name} — ${SITE.brandName}`,
-    description: category.description,
-    url: `${SITE.domain}/${category.slug}`,
-    provider: {
-      "@type": "Manufacturer",
-      name: SITE.companyEn,
+  const schemaGraph = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE.domain },
+        { "@type": "ListItem", position: 2, name: "Products", item: `${SITE.domain}/products` },
+        { "@type": "ListItem", position: 3, name: category.name, item: `${SITE.domain}/${category.slug}` },
+      ],
     },
-  };
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: category.name,
+      description: category.description,
+      category: category.name,
+      sku: `JM-${category.slug.toUpperCase()}`,
+      image: `${SITE.domain}${category.heroImage}.webp`,
+      brand: { "@type": "Brand", name: SITE.brandName },
+      manufacturer: { "@type": "Organization", name: SITE.companyEn },
+      additionalProperty: category.specs.map((sp) => ({
+        "@type": "PropertyValue",
+        name: sp.label,
+        value: sp.value,
+      })),
+    },
+  ];
 
   return (
     <div className="py-12 sm:py-16">
-      <JsonLd data={schema} />
+      <JsonLd data={schemaGraph} />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Hero Card */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm">
@@ -78,15 +94,19 @@ export function CategoryTemplate({
               </ul>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-              {category.specs.map((sp) => (
-                <div key={sp.label} className="rounded-xl bg-slate-50 border border-slate-100 p-3">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                    {sp.label}
-                  </p>
-                  <p className="mt-0.5 text-xs font-semibold text-slate-800">{sp.value}</p>
-                </div>
-              ))}
+            <div className="overflow-x-auto rounded-2xl border border-slate-200">
+              <table aria-label={`${category.name} specifications`} className="w-full text-left text-xs">
+                <tbody className="divide-y divide-slate-200">
+                  {category.specs.map((sp) => (
+                    <tr key={sp.label}>
+                      <th className="bg-slate-50 px-4 py-2.5 font-bold uppercase tracking-wider text-slate-600 w-36">
+                        {sp.label}
+                      </th>
+                      <td className="px-4 py-2.5 font-medium text-slate-800">{sp.value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
 
             <div className="flex flex-wrap gap-3 pt-2">

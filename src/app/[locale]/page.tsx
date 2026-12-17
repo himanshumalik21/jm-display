@@ -44,12 +44,18 @@ export async function generateMetadata({
       description: loc.metaDescription,
       images: [
         {
-          url: "/media/products/multi-tier-white-acrylic-cosmetic-counter-display.webp",
+          url: `${SITE.domain}/media/products/multi-tier-white-acrylic-cosmetic-counter-display.webp`,
           width: 1200,
           height: 900,
           alt: `${SITE.brandName} — ${loc.countryName}`,
         },
       ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: loc.metaTitle,
+      description: loc.metaDescription,
+      images: [`${SITE.domain}/media/products/multi-tier-white-acrylic-cosmetic-counter-display.webp`],
     },
   };
 }

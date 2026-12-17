@@ -4,14 +4,14 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { CASE_STUDIES } from "@/data/resources";
 import { RfqButton } from "@/components/RfqButton";
 import { ProductLineHubLinks } from "@/components/ProductLineHubLinks";
-import { SITE } from "@/data/site";
+import { buildPageSeo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Client Case Studies — Global Acrylic & PVC Display Rollouts",
+export const metadata: Metadata = buildPageSeo({
+  title: "Client Case Studies — Global POP Rollouts",
   description:
-    "Explore real B2B case studies: 10,000-pc Japanese IP anime drops, 8-day UK event rush orders, and 52% ocean-freight-saving US flat-pack PVC retail displays.",
-  alternates: { canonical: `${SITE.domain}/case-studies` },
-};
+    "Explore B2B case studies: 10,000-pc Japanese IP anime drops, 8-day UK rush event runs & 52% freight-saving US/Canada flat-pack PVC POP racks.",
+  canonicalPath: "/case-studies",
+});
 
 export default function CaseStudiesPage() {
   return (

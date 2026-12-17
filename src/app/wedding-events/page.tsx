@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import { CategoryTemplate } from "@/components/CategoryTemplate";
 import { buildHreflangAlternates } from "@/data/locales";
+import { buildPageSeo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Acrylic Wedding Signs, Seating Charts & Event Signage",
+export const metadata: Metadata = buildPageSeo({
+  title: "Custom Acrylic Wedding Signs & Event Signage",
   description:
-    "Custom arched, frosted, mirror, and clear acrylic welcome signs, table numbers, place cards, and invitations shipped worldwide.",
-  alternates: buildHreflangAlternates("/wedding-events", "/wedding-events"),
-};
+    "Custom arched, frosted, mirror & clear acrylic wedding welcome signs, seating charts, table numbers & invitations with express global delivery.",
+  canonicalPath: "/wedding-events",
+  imagePath: "/media/products/arch-back-serum-acrylic-counter-display.webp",
+  languages: buildHreflangAlternates("/wedding-events", "/wedding-events").languages,
+});
 
 export default function WeddingEventsPage() {
   return (

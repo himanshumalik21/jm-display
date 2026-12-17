@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { SITE } from "@/data/site";
 import { MaterialSpecifier } from "@/components/MaterialSpecifier";
 import { RfqButton } from "@/components/RfqButton";
+import { buildPageSeo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Get a Quote in 24 Hours — Acrylic & PVC Display RFQ",
+export const metadata: Metadata = buildPageSeo({
+  title: "Get a 24h Factory Display Quote — RFQ",
   description:
-    "Request a factory-direct written quotation within 24 hours from Zhaoqing Jimei Screen Printing Co., Ltd. MOQ 20 pcs, 1 pc prototype samples available.",
-  alternates: { canonical: `${SITE.domain}/get-a-quote` },
-};
+    "Request a factory-direct written quotation within 24 hours from Zhaoqing Jimei Screen Printing Co., Ltd. MOQ 20 pcs, 1 pc samples available.",
+  canonicalPath: "/get-a-quote",
+});
 
 export default function GetAQuotePage() {
   return (

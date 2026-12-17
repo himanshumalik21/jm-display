@@ -3,13 +3,15 @@ import { ShieldCheck, CheckCircle2, FileCheck2 } from "lucide-react";
 import { SITE } from "@/data/site";
 import { WatermarkedMedia } from "@/components/WatermarkedMedia";
 import { RfqButton } from "@/components/RfqButton";
+import { buildPageSeo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "6-Stage Quality Control & Certifications",
+export const metadata: Metadata = buildPageSeo({
+  title: "6-Stage Quality Control & SGS RoHS Reports",
   description:
-    "ISO 2859-1 AQL sampling, EU RoHS & REACH compliant materials, 1200-lux polish inspections, and verified credentials of Zhaoqing Jimei Screen Printing Co., Ltd.",
-  alternates: { canonical: `${SITE.domain}/quality-control` },
-};
+    "ISO 2859-1 AQL sampling, EU RoHS & REACH compliant virgin PMMA/PVC materials, 1200-lux polish checks & SGS reports from Zhaoqing Jimei.",
+  canonicalPath: "/quality-control",
+  imagePath: "/media/certifications/sgs-rohs-acrylic-material-report.webp",
+});
 
 const QC_STAGES = [
   { stage: "01 · IQC Material Inspection", detail: "100% virgin MMA cast acrylic & high-density PVC checked for optical clarity, thickness tolerance, and RoHS/REACH compliance." },

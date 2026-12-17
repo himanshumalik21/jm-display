@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { CheckCircle2, FileCode2, ShieldCheck } from "lucide-react";
-import { SITE } from "@/data/site";
 import { MaterialSpecifier } from "@/components/MaterialSpecifier";
 import { WatermarkedMedia } from "@/components/WatermarkedMedia";
 import { RfqButton } from "@/components/RfqButton";
+import { buildPageSeo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "OEM Acrylic & PVC Display Manufacturing Service",
+export const metadata: Metadata = buildPageSeo({
+  title: "OEM Acrylic & PVC Display Manufacturing",
   description:
-    "Send your CAD drawings or specifications — Zhaoqing Jimei Screen Printing Co., Ltd. manufactures custom acrylic and PVC displays to ±0.1mm tolerance under NDA.",
-  alternates: { canonical: `${SITE.domain}/oem-service` },
-};
+    "Send your CAD drawings or vector artwork—JM Display manufactures custom acrylic and PVC displays to ±0.1mm laser/CNC tolerance under strict NDA.",
+  canonicalPath: "/oem-service",
+  imagePath: "/media/factory/cnc-flatbed-cutting-center.webp",
+});
 
 const FILE_FORMATS = ["AI", "CDR", "EPS", "PDF", "SVG", "PSD", "PNG", "JPG", "TIFF", "STP", "DWG", "DXF", "STL", "OBJ"];
 

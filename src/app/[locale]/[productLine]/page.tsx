@@ -67,12 +67,18 @@ export async function generateMetadata({
       description: localized.seoDescription,
       images: [
         {
-          url: `${category.heroImage}.webp`,
+          url: `${SITE.domain}${category.heroImage}.webp`,
           width: 1200,
           height: 900,
           alt: `${localized.name} — ${loc.countryName}`,
         },
       ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: localized.seoTitle,
+      description: localized.seoDescription,
+      images: [`${SITE.domain}${category.heroImage}.webp`],
     },
   };
 }

@@ -77,9 +77,21 @@ export default function HomePage() {
     })),
   };
 
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE.brandName,
+    alternateName: SITE.companyEn,
+    url: SITE.domain,
+    publisher: {
+      "@type": "Manufacturer",
+      name: SITE.companyEn,
+    },
+  };
+
   return (
     <>
-      <JsonLd data={faqSchema} />
+      <JsonLd data={[websiteSchema, faqSchema]} />
 
       {/* 1. HERO SECTION */}
       <section className="relative overflow-hidden acrylic-grid-bg pt-10 pb-16 sm:pt-14 sm:pb-24">
@@ -159,7 +171,6 @@ export default function HomePage() {
                     alt="Custom 5-tier floor-standing PVC foam board retail display rack"
                     width={600}
                     height={450}
-                    priority
                   />
                 </div>
                 <p className="px-2 pt-2 pb-1 text-xs font-bold text-slate-800">
@@ -174,7 +185,6 @@ export default function HomePage() {
                     alt="Illuminated luxury fragrance acrylic display stand"
                     width={600}
                     height={450}
-                    priority
                   />
                 </div>
                 <p className="px-2 pt-2 pb-1 text-xs font-bold text-slate-800">

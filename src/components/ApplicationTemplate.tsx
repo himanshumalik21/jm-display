@@ -27,19 +27,37 @@ export function ApplicationTemplate({ slug }: { slug: string }) {
     label: "Acrylic & PVC Display Stands",
   };
 
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: app.title,
-    description: app.description,
-    brand: { "@type": "Brand", name: SITE.brandName },
-    manufacturer: { "@type": "Organization", name: SITE.companyEn },
-    material: app.recommendedMaterial,
-  };
+  const schemaGraph = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE.domain },
+        { "@type": "ListItem", position: 2, name: parentHub.label, item: `${SITE.domain}/${parentHub.slug}` },
+        { "@type": "ListItem", position: 3, name: app.title, item: `${SITE.domain}/${app.slug}` },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: app.title,
+      description: app.description,
+      category: parentHub.label,
+      sku: `JM-${app.slug.toUpperCase()}`,
+      image: `${SITE.domain}${app.image}.webp`,
+      brand: { "@type": "Brand", name: SITE.brandName },
+      manufacturer: { "@type": "Organization", name: SITE.companyEn },
+      material: app.recommendedMaterial,
+      additionalProperty: [
+        { "@type": "PropertyValue", name: "Thickness Range", value: app.thickness },
+        { "@type": "PropertyValue", name: "Finishes", value: app.finishes },
+      ],
+    },
+  ];
 
   return (
     <div className="py-12 sm:py-16">
-      <JsonLd data={schema} />
+      <JsonLd data={schemaGraph} />
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm">
           <div className="lg:col-span-7 space-y-5">
@@ -61,15 +79,29 @@ export function ApplicationTemplate({ slug }: { slug: string }) {
               {app.description}
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="rounded-xl bg-slate-50 border border-slate-100 p-3.5">
-                <p className="font-bold uppercase text-slate-400">Thickness Range</p>
-                <p className="mt-1 font-semibold text-slate-900">{app.thickness}</p>
-              </div>
-              <div className="rounded-xl bg-slate-50 border border-slate-100 p-3.5">
-                <p className="font-bold uppercase text-slate-400">Finishes</p>
-                <p className="mt-1 font-semibold text-slate-900">{app.finishes}</p>
-              </div>
+            <div className="overflow-x-auto rounded-2xl border border-slate-200">
+              <table aria-label={`${app.title} specifications`} className="w-full text-left text-xs">
+                <tbody className="divide-y divide-slate-200">
+                  <tr>
+                    <th className="bg-slate-50 px-4 py-2.5 font-bold uppercase text-slate-600 w-36">
+                      Thickness Range
+                    </th>
+                    <td className="px-4 py-2.5 font-medium text-slate-900">{app.thickness}</td>
+                  </tr>
+                  <tr>
+                    <th className="bg-slate-50 px-4 py-2.5 font-bold uppercase text-slate-600">
+                      Finishes
+                    </th>
+                    <td className="px-4 py-2.5 font-medium text-slate-900">{app.finishes}</td>
+                  </tr>
+                  <tr>
+                    <th className="bg-slate-50 px-4 py-2.5 font-bold uppercase text-slate-600">
+                      Recommended Material
+                    </th>
+                    <td className="px-4 py-2.5 font-medium text-slate-900">{app.recommendedMaterial}</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
 
             <div className="flex flex-wrap gap-2 pt-1">

@@ -3,13 +3,14 @@ import { Mail, MapPin, Phone, Clock, MessageSquare } from "lucide-react";
 import { SITE } from "@/data/site";
 import { RfqButton } from "@/components/RfqButton";
 import { WeChatButton } from "@/components/WeChatButton";
+import { buildPageSeo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact Us & 24-Hour Quote Desk",
+export const metadata: Metadata = buildPageSeo({
+  title: "Contact Us & 24-Hour Factory Quote Desk",
   description:
-    "Contact Zhaoqing Jimei Screen Printing Co., Ltd. at +86 18818871070, WeChat 150170818, or orders@jm-display.com. Factory address: Shuibian Village Industrial Park, Zhaoqing, Guangdong, China.",
-  alternates: { canonical: `${SITE.domain}/contact-us` },
-};
+    "Contact Zhaoqing Jimei Screen Printing Co., Ltd. at +86 18818871070, WeChat 150170818, or orders@jm-display.com for custom display manufacturing.",
+  canonicalPath: "/contact-us",
+});
 
 export default function ContactUsPage() {
   return (

@@ -4,13 +4,15 @@ import { Factory, MapPin, Award, Users } from "lucide-react";
 import { SITE } from "@/data/site";
 import { WatermarkedMedia } from "@/components/WatermarkedMedia";
 import { RfqButton } from "@/components/RfqButton";
+import { buildPageSeo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Us — Zhaoqing Jimei Screen Printing Co., Ltd.",
+export const metadata: Metadata = buildPageSeo({
+  title: "About Us — Zhaoqing Jimei 5,000㎡ Plant",
   description:
-    "Founded in 1992, Zhaoqing Jimei Screen Printing Co., Ltd. (肇庆市集美丝印有限公司) operates a 5,000㎡ acrylic and PVC display manufacturing facility in Zhaoqing, Guangdong.",
-  alternates: { canonical: `${SITE.domain}/about-us` },
-};
+    "Founded in 1992, Zhaoqing Jimei Screen Printing Co., Ltd. operates a 5,000㎡ acrylic & PVC display factory with 50+ lasers, 30+ CNC & 20+ UV lines.",
+  canonicalPath: "/about-us",
+  imagePath: "/media/factory/zhaoqing-manufacturing-facility-exterior.webp",
+});
 
 const GALLERY = [
   { src: "/media/factory/co2-laser-cutting-line", label: "CO2 Laser Cutting Line" },

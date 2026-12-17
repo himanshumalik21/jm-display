@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import { CategoryTemplate } from "@/components/CategoryTemplate";
 import { buildHreflangAlternates } from "@/data/locales";
+import { buildPageSeo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "IP & Anime Acrylic Standees, Badges & TCG Card Cases",
+export const metadata: Metadata = buildPageSeo({
+  title: "IP & Anime Acrylic Standees, Pins & TCG Cases",
   description:
-    "OEM acrylic character standees, holographic keychains, badges, clear cards, and UV-shielded TCG card display cases for IP brands.",
-  alternates: buildHreflangAlternates("/ip-anime", "/ip-anime"),
-};
+    "OEM acrylic character standees, double-sided UV keychains, pin badges, clear cards & UV-shielded TCG card display cases from 20 pcs.",
+  canonicalPath: "/ip-anime",
+  imagePath: "/media/products/red-4-tier-stepped-collectible-display-stand.webp",
+  languages: buildHreflangAlternates("/ip-anime", "/ip-anime").languages,
+});
 
 export default function IpAnimePage() {
   return (

@@ -8,6 +8,7 @@ import { SITE } from "@/data/site";
 import { WatermarkedMedia } from "@/components/WatermarkedMedia";
 import { RfqButton } from "@/components/RfqButton";
 import { JsonLd } from "@/components/JsonLd";
+import { buildPageSeo } from "@/lib/seo";
 
 export function generateStaticParams() {
   return TOP_MARKETS.map((m) => ({ slug: m.slug }));
@@ -22,19 +23,11 @@ export async function generateMetadata({
   const market = TOP_MARKETS.find((m) => m.slug === slug);
   if (!market) return {};
 
-  const languages: Record<string, string> = {};
-  for (const m of TOP_MARKETS) {
-    languages[m.locale] = `${SITE.domain}/markets/${m.slug}`;
-  }
-
-  return {
+  return buildPageSeo({
     title: `${market.country} Acrylic & PVC Display Stand Supplier`,
-    description: `${market.headline}. ${market.summary}`,
-    alternates: {
-      canonical: `${SITE.domain}/markets/${market.slug}`,
-      languages,
-    },
-  };
+    description: `${market.headline}. ${market.summary}`.slice(0, 155),
+    canonicalPath: `/markets/${market.slug}`,
+  });
 }
 
 export default async function MarketDetailPage({
@@ -46,25 +39,36 @@ export default async function MarketDetailPage({
   const market = TOP_MARKETS.find((m) => m.slug === slug);
   if (!market) notFound();
 
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: `${market.country} Custom Acrylic & PVC Display Stand Export`,
-    description: market.summary,
-    areaServed: {
-      "@type": "Country",
-      name: market.country,
+  const schemaGraph = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE.domain },
+        { "@type": "ListItem", position: 2, name: "Global Markets", item: `${SITE.domain}/markets` },
+        { "@type": "ListItem", position: 3, name: market.country, item: `${SITE.domain}/markets/${market.slug}` },
+      ],
     },
-    provider: {
-      "@type": "Manufacturer",
-      name: SITE.companyEn,
-      url: SITE.domain,
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: `${market.country} Custom Acrylic & PVC Display Stand Export`,
+      description: market.summary,
+      areaServed: {
+        "@type": "Country",
+        name: market.country,
+      },
+      provider: {
+        "@type": "Manufacturer",
+        name: SITE.companyEn,
+        url: SITE.domain,
+      },
     },
-  };
+  ];
 
   return (
     <div className="py-12 sm:py-16">
-      <JsonLd data={schema} />
+      <JsonLd data={schemaGraph} />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm space-y-6">
           <nav className="text-xs font-semibold text-slate-500 flex items-center gap-2">

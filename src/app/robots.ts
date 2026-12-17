@@ -24,10 +24,22 @@ export default function robots(): MetadataRoute.Robots {
           "*",
         ],
         allow: "/",
-        disallow: ["/api/", "/_next/data/"],
+        disallow: [
+          "/admin/",
+          "/cart/",
+          "/checkout/",
+          "/api/",
+          "/_next/data/",
+          "/*?s=",
+          "/*?q=",
+          "/*?search=",
+        ],
       },
     ],
-    sitemap: `${SITE.domain}/sitemap.xml`,
+    sitemap: [
+      `${SITE.domain}/sitemap_index.xml`,
+      `${SITE.domain}/sitemap.xml`,
+    ],
     host: SITE.domain,
   };
 }

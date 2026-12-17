@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import { CategoryTemplate } from "@/components/CategoryTemplate";
 import { buildHreflangAlternates } from "@/data/locales";
+import { buildPageSeo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Acrylic & PVC Display Stands — Countertop, Floor POP & Pegboard",
+export const metadata: Metadata = buildPageSeo({
+  title: "Custom Acrylic & PVC Display Stands Factory",
   description:
-    "Direct factory supplier of custom acrylic display stands, tiered cosmetic risers, and heavy-load PVC foam board floor POP racks. Itemized quote in 24 hours.",
-  alternates: buildHreflangAlternates("/acrylic-display-stands", "/acrylic-display-stands"),
-};
+    "Direct China manufacturer of optical cast acrylic risers, cosmetic counter stands & knock-down PVC floor POP racks. Itemized quote in 24h.",
+  canonicalPath: "/acrylic-display-stands",
+  imagePath: "/media/products/petcare-5-tier-floor-standing-pvc-rack.webp",
+  languages: buildHreflangAlternates("/acrylic-display-stands", "/acrylic-display-stands").languages,
+});
 
 export default function AcrylicDisplayStandsPage() {
   return (

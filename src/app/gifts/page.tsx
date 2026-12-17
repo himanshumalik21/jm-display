@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import { CategoryTemplate } from "@/components/CategoryTemplate";
 import { buildHreflangAlternates } from "@/data/locales";
+import { buildPageSeo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Custom Acrylic Gifts, Photo Blocks & Corporate Awards",
+export const metadata: Metadata = buildPageSeo({
+  title: "Custom Acrylic Photo Blocks, Awards & Gifts",
   description:
-    "Custom laser-cut acrylic photo blocks, frames, trophies, keychains, and promotional keepsakes starting at 20 pcs per design.",
-  alternates: buildHreflangAlternates("/gifts", "/gifts"),
-};
+    "Diamond-polished 10–30mm cast acrylic photo blocks, frames, corporate awards, keychains & branded promotional keepsakes from 20 pcs.",
+  canonicalPath: "/gifts",
+  imagePath: "/media/products/single-sku-clear-acrylic-cosmetic-podium.webp",
+  languages: buildHreflangAlternates("/gifts", "/gifts").languages,
+});
 
 export default function GiftsPage() {
   return (

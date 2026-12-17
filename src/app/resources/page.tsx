@@ -4,18 +4,33 @@ import { ArrowRight, BookOpen, CheckCircle2 } from "lucide-react";
 import { GUIDES } from "@/data/resources";
 import { RfqButton } from "@/components/RfqButton";
 import { ProductLineHubLinks } from "@/components/ProductLineHubLinks";
+import { JsonLd } from "@/components/JsonLd";
+import { buildPageSeo } from "@/lib/seo";
 import { SITE } from "@/data/site";
 
-export const metadata: Metadata = {
-  title: "Technical Guides & Display Engineering Resources",
+export const metadata: Metadata = buildPageSeo({
+  title: "Technical Guides & Engineering Resources",
   description:
-    "Engineering guides on Cast vs. Extruded Acrylic vs. PVC Foam Board, 20-piece MOQ economics, 2026 retail display trends, and B2B factory audit checklists.",
-  alternates: { canonical: `${SITE.domain}/resources` },
-};
+    "Engineering guides on Cast vs. Extruded Acrylic vs. PVC Foam Board, 20-piece MOQ economics, 2026 display trends & factory QC checklists.",
+  canonicalPath: "/resources",
+});
 
 export default function ResourcesPage() {
+  const articleSchemas = GUIDES.map((g) => ({
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: g.title,
+    description: g.excerpt,
+    datePublished: g.date,
+    articleSection: g.category,
+    author: { "@type": "Organization", name: SITE.companyEn },
+    publisher: { "@type": "Organization", name: SITE.companyEn, url: SITE.domain },
+    mainEntityOfPage: `${SITE.domain}/resources#${g.slug}`,
+  }));
+
   return (
     <div className="py-12 sm:py-16">
+      <JsonLd data={articleSchemas} />
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="max-w-3xl">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-cyan-700">

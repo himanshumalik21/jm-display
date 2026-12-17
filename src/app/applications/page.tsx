@@ -3,14 +3,14 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { APPLICATIONS } from "@/data/applications";
 import { WatermarkedMedia } from "@/components/WatermarkedMedia";
-import { SITE } from "@/data/site";
+import { buildPageSeo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Custom Acrylic & PVC Applications",
+export const metadata: Metadata = buildPageSeo({
+  title: "Custom Acrylic & PVC Display Applications",
   description:
-    "Explore all custom display and signage applications manufactured by JM Display: retail POP stands, wedding signs, sign holders, photo blocks, badges, keychains, and TCG cases.",
-  alternates: { canonical: `${SITE.domain}/applications` },
-};
+    "Explore custom acrylic & PVC applications: retail POP stands, wedding signage, card holders, photo blocks, badges, keychains & TCG display cases.",
+  canonicalPath: "/applications",
+});
 
 export default function ApplicationsIndexPage() {
   return (

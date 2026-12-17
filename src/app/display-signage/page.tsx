@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import { CategoryTemplate } from "@/components/CategoryTemplate";
 import { buildHreflangAlternates } from "@/data/locales";
+import { buildPageSeo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Display & Signage — Acrylic & PVC POP Fixtures",
+export const metadata: Metadata = buildPageSeo({
+  title: "Custom Display & Acrylic Signage Manufacturer",
   description:
-    "Custom acrylic signs, PVC POP display boards, retail counter boxes, and dimensional lettering with full-color UV & screen printing. MOQ 20 pcs.",
-  alternates: buildHreflangAlternates("/display-signage", "/display-signage"),
-};
+    "Factory-direct custom acrylic signs, PVC POP display boards, counter holders & dimensional lettering with UV/screen printing. MOQ 20 pcs.",
+  canonicalPath: "/display-signage",
+  imagePath: "/media/products/multi-tier-white-acrylic-cosmetic-counter-display.webp",
+  languages: buildHreflangAlternates("/display-signage", "/display-signage").languages,
+});
 
 export default function DisplaySignagePage() {
   return (

@@ -14,10 +14,11 @@ import { JsonLd } from "@/components/JsonLd";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.domain),
   title: {
-    default: "JM Display | Custom Acrylic & PVC Display Stand Manufacturer China",
-    template: "%s | JM Display — Zhaoqing Jimei Screen Printing Co., Ltd.",
+    default: "JM Display | Custom Acrylic & PVC Display Manufacturer",
+    template: "%s | JM Display",
   },
-  description: SITE.description,
+  description:
+    "Direct factory manufacturer of custom cast acrylic risers, PVC POP floor racks & signage. MOQ 20 pcs, ±0.1mm CNC/laser & 24h written quotes.",
   keywords: [
     "custom acrylic display stand manufacturer",
     "PVC display stand supplier China",
@@ -34,8 +35,9 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE.domain,
     siteName: SITE.brandName,
-    title: "JM Display | Custom Acrylic & PVC Display Stands — Quote in 24 Hours",
-    description: SITE.description,
+    title: "JM Display | Custom Acrylic & PVC Display Manufacturer",
+    description:
+      "Direct factory manufacturer of custom cast acrylic risers, PVC POP floor racks & signage. MOQ 20 pcs, ±0.1mm CNC/laser & 24h written quotes.",
     images: [
       {
         url: "/media/products/multi-tier-white-acrylic-cosmetic-counter-display.webp",

@@ -3,13 +3,14 @@ import Link from "next/link";
 import { ArrowRight, Globe2, Ship, Plane } from "lucide-react";
 import { TOP_MARKETS } from "@/data/markets";
 import { SITE } from "@/data/site";
+import { buildPageSeo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Global Export Markets — Top 10 Importing Countries for Acrylic & PVC Displays",
+export const metadata: Metadata = buildPageSeo({
+  title: "Global Export Markets We Serve Worldwide",
   description:
-    "Factory-direct acrylic and PVC display stand export programs from China to the top 10 importing markets: USA, Vietnam, India, Germany, UK, Japan, UAE, Australia, Canada & France.",
-  alternates: { canonical: `${SITE.domain}/markets` },
-};
+    "Factory-direct acrylic & PVC display export programs to USA, EU, UK, Japan, South Korea, Canada, Australia, Vietnam, India & UAE.",
+  canonicalPath: "/markets",
+});
 
 export default function MarketsIndexPage() {
   return (

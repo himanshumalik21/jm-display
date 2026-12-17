@@ -3,14 +3,14 @@ import { PRODUCTS } from "@/data/products";
 import { ProductGrid } from "@/components/ProductGrid";
 import { MaterialSpecifier } from "@/components/MaterialSpecifier";
 import { RfqButton } from "@/components/RfqButton";
-import { SITE } from "@/data/site";
+import { buildPageSeo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Custom Acrylic & PVC Display Stands Catalog",
+export const metadata: Metadata = buildPageSeo({
+  title: "Custom Acrylic & PVC Display Catalog",
   description:
-    "Browse 24+ custom acrylic risers, PVC foam board floor POP racks, pegboard displays, cosmetic stands, and signage manufactured by Zhaoqing Jimei Screen Printing Co., Ltd.",
-  alternates: { canonical: `${SITE.domain}/products` },
-};
+    "Browse 34 custom acrylic risers, PVC foam board floor POP racks, pegboard displays, cosmetic stands & commercial signage. MOQ 20 pcs factory direct.",
+  canonicalPath: "/products",
+});
 
 export default function ProductsPage() {
   return (

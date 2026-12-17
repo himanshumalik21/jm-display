@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { FAQS } from "@/data/resources";
 import { JsonLd } from "@/components/JsonLd";
 import { RfqButton } from "@/components/RfqButton";
-import { SITE } from "@/data/site";
+import { buildPageSeo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Frequently Asked Questions — MOQ, Artwork, QC & Global Shipping",
+export const metadata: Metadata = buildPageSeo({
+  title: "Buyer FAQ — MOQ, Artwork, QC & Freight",
   description:
-    "Answers on JM Display 20-piece MOQ, accepted CAD/vector formats, Pantone color matching, sample timelines, and worldwide DHL/air/sea freight.",
-  alternates: { canonical: `${SITE.domain}/faq` },
-};
+    "Clear factory answers on JM Display 20-piece MOQ, accepted CAD/vector formats, Pantone color matching, sample times & worldwide freight.",
+  canonicalPath: "/faq",
+});
 
 export default function FaqPage() {
   const faqSchema = {

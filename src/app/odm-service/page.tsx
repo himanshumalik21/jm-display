@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import { CheckCircle2, Compass, Sparkles } from "lucide-react";
-import { SITE } from "@/data/site";
 import { WatermarkedMedia } from "@/components/WatermarkedMedia";
 import { RfqButton } from "@/components/RfqButton";
+import { buildPageSeo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "ODM Acrylic & PVC Display Design & Prototyping Service",
+export const metadata: Metadata = buildPageSeo({
+  title: "ODM Acrylic & PVC Display Design Service",
   description:
-    "15-person in-house ODM design team turns rough sketches or product samples into 3D structural renderings in 48 hours and prototypes in 3–5 days.",
-  alternates: { canonical: `${SITE.domain}/odm-service` },
-};
+    "Our 15-person in-house ODM engineering team turns rough sketches or sample bottles into 3D retail display renders in 48h and prototypes in 3–5 days.",
+  canonicalPath: "/odm-service",
+  imagePath: "/media/products/champagne-gold-skincare-acrylic-display.webp",
+});
 
 export default function OdmServicePage() {
   return (
