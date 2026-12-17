@@ -18,6 +18,7 @@ import { SITE } from "@/data/site";
 import { TOP_MARKETS } from "@/data/markets";
 import { trackEvent, trackCtaClick } from "./AnalyticsProvider";
 import { resolvePageTaxonomy } from "@/lib/analytics";
+import { WeChatButton } from "./WeChatButton";
 
 const FIELD_CLASS =
   "h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-cyan-600 focus:outline-none focus:ring-2 focus:ring-cyan-500/15 transition-colors";
@@ -186,8 +187,14 @@ export function RfqModal() {
                       Your specification has been submitted. Our engineering desk will review and reply to <strong>{email}</strong> within 24 hours. Please send any CAD drawings or artwork files (AI, EPS, PDF, DXF, STP, JPG, PNG) to{" "}
                       <a href={SITE.emailHref} className="font-semibold underline text-slate-900">
                         {SITE.email}
-                      </a>{" "}
-                      or via WhatsApp / WeChat (<strong>{SITE.phone}</strong>).
+                      </a>
+                      , WhatsApp (<strong>{SITE.phone}</strong>), or WeChat ID{" "}
+                      <WeChatButton
+                        variant="inline"
+                        location="rfq_modal_submit"
+                        productLine={preset.productLine}
+                        productId={preset.productId}
+                      />.
                     </p>
                   </div>
                 </div>
@@ -222,7 +229,7 @@ export function RfqModal() {
                     onClick={() => {
                       trackCtaClick({
                         cta_type: "contact_sales",
-                        cta_label: `WhatsApp / WeChat (${SITE.phone})`,
+                        cta_label: `WhatsApp (${SITE.phone})`,
                         cta_location: "rfq_modal_submit",
                         cta_channel: "whatsapp",
                         product_line: preset.productLine,
@@ -233,8 +240,14 @@ export function RfqModal() {
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500"
                   >
                     <MessageSquare className="h-4 w-4" />
-                    WhatsApp / WeChat ({SITE.phone})
+                    WhatsApp ({SITE.phone})
                   </a>
+                  <WeChatButton
+                    variant="pill"
+                    location="rfq_modal_submit"
+                    productLine={preset.productLine}
+                    productId={preset.productId}
+                  />
                 </div>
               </div>
             ) : (
@@ -436,8 +449,9 @@ export function RfqModal() {
                     Please send AI, EPS, PDF, DXF, STP, or reference photos directly to{" "}
                     <a href={SITE.emailHref} className="font-semibold text-cyan-700 hover:underline">
                       {SITE.email}
-                    </a>{" "}
-                    or WhatsApp / WeChat (<strong>{SITE.phone}</strong>).
+                    </a>
+                    , WhatsApp (<strong>{SITE.phone}</strong>), or WeChat ID{" "}
+                    <WeChatButton variant="inline" location="rfq_modal_form" />.
                   </p>
                 </div>
 

@@ -2,10 +2,11 @@
 
 import React from "react";
 import Link from "next/link";
-import { Mail, MapPin, Phone, ShieldCheck, Globe2, ArrowUpRight } from "lucide-react";
+import { Mail, MapPin, Phone, ShieldCheck, Globe2, ArrowUpRight, MessageCircle } from "lucide-react";
 import { SITE } from "@/data/site";
 import { TOP_MARKETS } from "@/data/markets";
 import { JmLogo } from "./JmLogo";
+import { WeChatButton } from "./WeChatButton";
 import { useRfq } from "./RfqContext";
 import { trackEvent, trackCtaClick } from "./AnalyticsProvider";
 import { openConsentPreferences } from "@/lib/analytics";
@@ -66,6 +67,7 @@ export function Footer() {
               WhatsApp {SITE.phone}
               <ArrowUpRight className="h-4 w-4 text-cyan-400" />
             </a>
+            <WeChatButton variant="pill" location="footer_banner" />
           </div>
         </div>
 
@@ -98,6 +100,10 @@ export function Footer() {
                 >
                   {SITE.phone} (Call / WhatsApp)
                 </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <MessageCircle className="h-4 w-4 text-emerald-400 shrink-0" />
+                <WeChatButton variant="list" location="footer" />
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 text-cyan-400 shrink-0" />

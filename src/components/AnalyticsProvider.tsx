@@ -44,7 +44,7 @@ export function trackCtaClick(opts: {
   cta_type: "quote_request" | "contact_sales" | "demo" | "sample" | "buy";
   cta_label: string;
   cta_location: string;
-  cta_channel?: "rfq_modal" | "email" | "phone" | "whatsapp";
+  cta_channel?: "rfq_modal" | "email" | "phone" | "whatsapp" | "wechat";
   product_line?: ProductLine;
   product_id?: string;
 }) {

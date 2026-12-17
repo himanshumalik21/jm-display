@@ -10,6 +10,7 @@ export const SITE = {
     "Direct China manufacturer of custom acrylic (PMMA) and PVC display stands, POP retail fixtures, cosmetic risers, pegboard displays, and custom signage. Low MOQ from 20 pcs, 6-stage QC, and itemized quotes within 24 hours.",
   phone: "+86 18818871070",
   phoneHref: "tel:+8618818871070",
+  wechatId: "150170818",
   whatsappHref: "https://wa.me/8618818871070?text=Hello%20JM%20Display%2C%20I%20would%20like%20a%2024h%20custom%20display%20quote.",
   email: "orders@jm-display.com",
   emailHref: "mailto:orders@jm-display.com",

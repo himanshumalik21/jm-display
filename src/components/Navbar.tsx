@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Menu, X, Phone, Sparkles, ArrowRight } from "lucide-react";
 import { NAV_ITEMS, SITE } from "@/data/site";
 import { JmLogo } from "./JmLogo";
+import { WeChatButton } from "./WeChatButton";
 import { useRfq } from "./RfqContext";
 import { trackEvent, trackCtaClick } from "./AnalyticsProvider";
 
@@ -59,6 +60,7 @@ export function Navbar() {
               <Phone className="h-3 w-3" />
               {SITE.phone}
             </a>
+            <WeChatButton variant="topbar" location="top_bar" />
             <a
               href={SITE.emailHref}
               onClick={() => {
@@ -322,6 +324,7 @@ export function Navbar() {
                 >
                   WhatsApp: {SITE.phone}
                 </a>
+                <WeChatButton variant="drawer" location="mobile_drawer" />
               </div>
             </motion.div>
           </motion.div>

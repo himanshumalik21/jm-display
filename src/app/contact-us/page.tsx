@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { Mail, MapPin, Phone, Clock, MessageSquare } from "lucide-react";
 import { SITE } from "@/data/site";
 import { RfqButton } from "@/components/RfqButton";
+import { WeChatButton } from "@/components/WeChatButton";
 
 export const metadata: Metadata = {
   title: "Contact Us & 24-Hour Quote Desk",
   description:
-    "Contact Zhaoqing Jimei Screen Printing Co., Ltd. at +86 18818871070 or orders@jm-display.com. Factory address: Shuibian Village Industrial Park, Zhaoqing, Guangdong, China.",
+    "Contact Zhaoqing Jimei Screen Printing Co., Ltd. at +86 18818871070, WeChat 150170818, or orders@jm-display.com. Factory address: Shuibian Village Industrial Park, Zhaoqing, Guangdong, China.",
   alternates: { canonical: `${SITE.domain}/contact-us` },
 };
 
@@ -26,7 +27,7 @@ export default function ContactUsPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           <a
             href={SITE.phoneHref}
             className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm hover:border-cyan-500 transition-colors"
@@ -48,6 +49,8 @@ export default function ContactUsPage() {
             <p className="mt-1 text-base font-extrabold text-emerald-700">{SITE.phone}</p>
             <p className="mt-1 text-xs text-slate-600">Instant sample photos &amp; CAD chat</p>
           </a>
+
+          <WeChatButton variant="card" location="contact_us_card" />
 
           <a
             href={SITE.emailHref}
