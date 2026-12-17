@@ -89,11 +89,6 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-200 bg-white/90 px-3.5 py-1.5 text-xs font-bold text-cyan-800 shadow-sm">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                Direct Zhaoqing Factory · {SITE.quoteSla}
-              </div>
-
               <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-slate-950 leading-[1.08]">
                 Custom{" "}
                 <span className="bg-gradient-to-r from-cyan-600 via-sky-600 to-indigo-600 bg-clip-text text-transparent">
@@ -103,8 +98,8 @@ export default function HomePage() {
               </h1>
 
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-                {SITE.companyEn} manufactures crystal-clear cast acrylic risers, waterproof PVC floor POP racks, pegboard displays, and custom signage—starting from{" "}
-                <strong className="text-slate-900">20 pieces per design</strong> and scaling to 100,000+ store rollouts.
+                {SITE.companyEn} engineers and manufactures optical-grade cast acrylic risers, moisture-resistant PVC floor POP displays, pegboard fixtures, and architectural signage—supporting custom runs from{" "}
+                <strong className="text-slate-900">20 units per design</strong> through full-scale global retail rollouts exceeding 100,000 units.
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5 pt-1">
@@ -456,7 +451,7 @@ export default function HomePage() {
                 Worldwide B2B Export Network
               </span>
               <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight">
-                Serving the Top 10 Global Markets Importing Acrylic &amp; PVC Displays from China
+                Global Markets We Serve
               </h2>
               <p className="mt-2 text-sm text-slate-300">
                 Dedicated compliance documentation (RoHS, REACH, Prop 65, Form E, ChAFTA), knock-down container optimization, and FOB/CIF/DDP transit from Guangdong ports.

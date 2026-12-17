@@ -120,7 +120,7 @@ export function Footer() {
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-white mb-4 flex items-center gap-1.5">
               <Globe2 className="h-3.5 w-3.5 text-cyan-400" />
-              Top 10 Export Markets
+              Export Markets
             </h3>
             <ul className="grid grid-cols-2 gap-x-3 gap-y-2 text-xs text-slate-400">
               {TOP_MARKETS.map((m) => (
@@ -135,8 +135,6 @@ export function Footer() {
               ))}
             </ul>
             <div className="mt-4 pt-3 border-t border-slate-800/80 text-xs text-slate-400">
-              <Link href="/llms.txt" className="hover:text-cyan-300">llms.txt</Link>
-              {" · "}
               <Link href="/sitemap.xml" className="hover:text-cyan-300">sitemap.xml</Link>
             </div>
           </div>

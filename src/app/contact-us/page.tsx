@@ -6,7 +6,7 @@ import { RfqButton } from "@/components/RfqButton";
 export const metadata: Metadata = {
   title: "Contact Us & 24-Hour Quote Desk",
   description:
-    "Contact Zhaoqing Jimei Screen Printing Co., Ltd. at +86 18818871070 or order@jm-display.com. Factory address: Shuibian Village Industrial Park, Zhaoqing, Guangdong, China.",
+    "Contact Zhaoqing Jimei Screen Printing Co., Ltd. at +86 18818871070 or orders@jm-display.com. Factory address: Shuibian Village Industrial Park, Zhaoqing, Guangdong, China.",
   alternates: { canonical: `${SITE.domain}/contact-us` },
 };
 

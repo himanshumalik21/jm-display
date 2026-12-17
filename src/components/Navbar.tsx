@@ -37,12 +37,9 @@ export function Navbar() {
       <div className="bg-slate-950 text-slate-200 text-xs py-1.5 px-4 border-b border-slate-800/80">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
           <div className="flex items-center gap-4 truncate">
-            <span className="inline-flex items-center gap-1.5 font-medium text-cyan-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              {SITE.quoteSla}
-            </span>
-            <span className="hidden md:inline text-slate-400">
-              {SITE.companyEn} · Factory Direct Since {SITE.foundedYear}
+            <span className="inline-flex items-center gap-2 text-slate-300 truncate">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0" />
+              <span className="truncate">{SITE.companyEn} · Factory Direct Since {SITE.foundedYear}</span>
             </span>
           </div>
           <div className="flex items-center gap-4 shrink-0">

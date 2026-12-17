@@ -11,8 +11,8 @@ export const SITE = {
   phone: "+86 18818871070",
   phoneHref: "tel:+8618818871070",
   whatsappHref: "https://wa.me/8618818871070?text=Hello%20JM%20Display%2C%20I%20would%20like%20a%2024h%20custom%20display%20quote.",
-  email: "order@jm-display.com",
-  emailHref: "mailto:order@jm-display.com",
+  email: "orders@jm-display.com",
+  emailHref: "mailto:orders@jm-display.com",
   quoteSla: "Quote provided within 24 hours",
   address:
     "Shuibian Village Industrial Park, Jindu Town, Gaoyao District, Zhaoqing City, Guangdong, China",
