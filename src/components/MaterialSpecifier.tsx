@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Layers, Check, ArrowRight } from "lucide-react";
 import { useRfq } from "./RfqContext";
+import { trackCtaClick } from "./AnalyticsProvider";
 
 const SUBSTRATES = [
   {
@@ -154,13 +155,19 @@ export function MaterialSpecifier() {
             </span>
             <button
               type="button"
-              onClick={() =>
+              onClick={() => {
+                trackCtaClick({
+                  cta_type: "quote_request",
+                  cta_label: "Quote This Specification",
+                  cta_location: "material_specifier",
+                  cta_channel: "rfq_modal",
+                });
                 openRfq({
                   material: active.name,
                   thickness,
                   finish,
-                })
-              }
+                });
+              }}
               className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-bold text-white hover:bg-cyan-700 transition-colors cursor-pointer"
             >
               Quote This Specification

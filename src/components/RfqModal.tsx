@@ -16,7 +16,8 @@ import {
 import { useRfq } from "./RfqContext";
 import { SITE } from "@/data/site";
 import { TOP_MARKETS } from "@/data/markets";
-import { trackEvent } from "./AnalyticsProvider";
+import { trackEvent, trackCtaClick } from "./AnalyticsProvider";
+import { resolvePageTaxonomy } from "@/lib/analytics";
 
 const FIELD_CLASS =
   "h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-cyan-600 focus:outline-none focus:ring-2 focus:ring-cyan-500/15 transition-colors";
@@ -102,12 +103,24 @@ export function RfqModal() {
         throw new Error(data?.message || "Unable to submit quote request right now.");
       }
 
-      trackEvent("generate_lead", {
+      const taxonomy = resolvePageTaxonomy(window.location.pathname || "/");
+      const conversionPayload = {
+        conversion_type: "rfq_submit",
         material,
         thickness,
+        finish,
         quantity,
-        country,
-      });
+        destination_country: country,
+        attribution_intent: taxonomy.traffic_intent,
+        is_organic_or_ai:
+          taxonomy.traffic_intent === "organic_search" ||
+          taxonomy.traffic_intent === "ai_search_referral",
+        ...(preset.productLine ? { product_line: preset.productLine } : {}),
+        ...(preset.productId ? { product_id: preset.productId } : {}),
+      };
+
+      trackEvent("organic_conversion", conversionPayload);
+      trackEvent("generate_lead", conversionPayload);
       setSubmitted(true);
     } catch (err) {
       setErrorMsg(
@@ -186,7 +199,17 @@ export function RfqModal() {
                     href={`mailto:${SITE.email}?subject=${encodeURIComponent(
                       `24h RFQ: ${material} (${quantity} pcs) - ${company || name}`
                     )}&body=${encodeURIComponent(buildSummaryText())}`}
-                    onClick={() => trackEvent("click_email", { location: "rfq_modal_submit" })}
+                    onClick={() => {
+                      trackCtaClick({
+                        cta_type: "contact_sales",
+                        cta_label: `Send Files to ${SITE.email}`,
+                        cta_location: "rfq_modal_submit",
+                        cta_channel: "email",
+                        product_line: preset.productLine,
+                        product_id: preset.productId,
+                      });
+                      trackEvent("click_email", { location: "rfq_modal_submit" });
+                    }}
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-cyan-700"
                   >
                     <Send className="h-4 w-4" />
@@ -196,7 +219,17 @@ export function RfqModal() {
                     href={`https://wa.me/8618818871070?text=${encodeURIComponent(buildSummaryText())}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => trackEvent("click_whatsapp", { location: "rfq_modal_submit" })}
+                    onClick={() => {
+                      trackCtaClick({
+                        cta_type: "contact_sales",
+                        cta_label: `WhatsApp / WeChat (${SITE.phone})`,
+                        cta_location: "rfq_modal_submit",
+                        cta_channel: "whatsapp",
+                        product_line: preset.productLine,
+                        product_id: preset.productId,
+                      });
+                      trackEvent("click_whatsapp", { location: "rfq_modal_submit" });
+                    }}
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500"
                   >
                     <MessageSquare className="h-4 w-4" />

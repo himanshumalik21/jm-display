@@ -3,16 +3,19 @@
 import React from "react";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { useRfq, RfqPreset } from "./RfqContext";
+import { trackCtaClick } from "./AnalyticsProvider";
 
 export function RfqButton({
   label = "Get a Quote in 24 Hours",
   preset,
   variant = "primary",
+  location = "page_cta",
   className = "",
 }: {
   label?: string;
   preset?: RfqPreset;
   variant?: "primary" | "secondary";
+  location?: string;
   className?: string;
 }) {
   const { openRfq } = useRfq();
@@ -25,7 +28,17 @@ export function RfqButton({
   return (
     <button
       type="button"
-      onClick={() => openRfq(preset)}
+      onClick={() => {
+        trackCtaClick({
+          cta_type: "quote_request",
+          cta_label: label,
+          cta_location: location,
+          cta_channel: "rfq_modal",
+          product_line: preset?.productLine,
+          product_id: preset?.productId,
+        });
+        openRfq(preset);
+      }}
       className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition-all active:scale-[0.98] cursor-pointer ${styles} ${className}`}
     >
       {variant === "primary" && <Sparkles className="h-4 w-4 text-cyan-300" />}

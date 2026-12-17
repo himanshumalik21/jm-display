@@ -8,7 +8,7 @@ import { ChevronDown, Menu, X, Phone, Sparkles, ArrowRight } from "lucide-react"
 import { NAV_ITEMS, SITE } from "@/data/site";
 import { JmLogo } from "./JmLogo";
 import { useRfq } from "./RfqContext";
-import { trackEvent } from "./AnalyticsProvider";
+import { trackEvent, trackCtaClick } from "./AnalyticsProvider";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -45,7 +45,15 @@ export function Navbar() {
           <div className="flex items-center gap-4 shrink-0">
             <a
               href={SITE.phoneHref}
-              onClick={() => trackEvent("click_phone", { location: "top_bar" })}
+              onClick={() => {
+                trackCtaClick({
+                  cta_type: "contact_sales",
+                  cta_label: SITE.phone,
+                  cta_location: "top_bar",
+                  cta_channel: "phone",
+                });
+                trackEvent("click_phone", { location: "top_bar" });
+              }}
               className="hidden sm:inline-flex items-center gap-1 hover:text-cyan-300 transition-colors"
             >
               <Phone className="h-3 w-3" />
@@ -53,7 +61,15 @@ export function Navbar() {
             </a>
             <a
               href={SITE.emailHref}
-              onClick={() => trackEvent("click_email", { location: "top_bar" })}
+              onClick={() => {
+                trackCtaClick({
+                  cta_type: "contact_sales",
+                  cta_label: SITE.email,
+                  cta_location: "top_bar",
+                  cta_channel: "email",
+                });
+                trackEvent("click_email", { location: "top_bar" });
+              }}
               className="hover:text-cyan-300 transition-colors font-medium"
             >
               {SITE.email}
@@ -167,7 +183,15 @@ export function Navbar() {
           <div className="flex items-center gap-2.5">
             <button
               type="button"
-              onClick={() => openRfq()}
+              onClick={() => {
+                trackCtaClick({
+                  cta_type: "quote_request",
+                  cta_label: "Get a Quote",
+                  cta_location: "navbar_desktop",
+                  cta_channel: "rfq_modal",
+                });
+                openRfq();
+              }}
               className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-cyan-700 hover:shadow-cyan-500/20 active:scale-[0.98] cursor-pointer"
             >
               <Sparkles className="h-3.5 w-3.5 text-cyan-300" />
@@ -268,6 +292,12 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={() => {
+                    trackCtaClick({
+                      cta_type: "quote_request",
+                      cta_label: "Get a Quote in 24 Hours",
+                      cta_location: "mobile_drawer",
+                      cta_channel: "rfq_modal",
+                    });
                     setMobileOpen(false);
                     openRfq();
                   }}
@@ -279,7 +309,15 @@ export function Navbar() {
                   href={SITE.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackEvent("click_whatsapp", { location: "mobile_drawer" })}
+                  onClick={() => {
+                    trackCtaClick({
+                      cta_type: "contact_sales",
+                      cta_label: `WhatsApp: ${SITE.phone}`,
+                      cta_location: "mobile_drawer",
+                      cta_channel: "whatsapp",
+                    });
+                    trackEvent("click_whatsapp", { location: "mobile_drawer" });
+                  }}
                   className="flex w-full min-h-[44px] items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-800"
                 >
                   WhatsApp: {SITE.phone}

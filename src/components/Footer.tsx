@@ -7,7 +7,8 @@ import { SITE } from "@/data/site";
 import { TOP_MARKETS } from "@/data/markets";
 import { JmLogo } from "./JmLogo";
 import { useRfq } from "./RfqContext";
-import { trackEvent } from "./AnalyticsProvider";
+import { trackEvent, trackCtaClick } from "./AnalyticsProvider";
+import { openConsentPreferences } from "@/lib/analytics";
 
 export function Footer() {
   const { openRfq } = useRfq();
@@ -34,7 +35,15 @@ export function Footer() {
           <div className="flex flex-wrap gap-3 shrink-0">
             <button
               type="button"
-              onClick={() => openRfq()}
+              onClick={() => {
+                trackCtaClick({
+                  cta_type: "quote_request",
+                  cta_label: "Get a Quote in 24 Hours",
+                  cta_location: "footer_banner",
+                  cta_channel: "rfq_modal",
+                });
+                openRfq();
+              }}
               className="min-h-[44px] rounded-xl bg-cyan-500 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-cyan-400 transition-colors cursor-pointer"
             >
               Get a Quote in 24 Hours
@@ -43,7 +52,15 @@ export function Footer() {
               href={SITE.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackEvent("click_whatsapp", { location: "footer_banner" })}
+              onClick={() => {
+                trackCtaClick({
+                  cta_type: "contact_sales",
+                  cta_label: `WhatsApp ${SITE.phone}`,
+                  cta_location: "footer_banner",
+                  cta_channel: "whatsapp",
+                });
+                trackEvent("click_whatsapp", { location: "footer_banner" });
+              }}
               className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-700 bg-slate-800/80 px-5 py-3 text-sm font-semibold text-white hover:border-cyan-500/50 transition-colors"
             >
               WhatsApp {SITE.phone}
@@ -68,7 +85,15 @@ export function Footer() {
                 <Phone className="h-4 w-4 text-cyan-400 shrink-0" />
                 <a
                   href={SITE.phoneHref}
-                  onClick={() => trackEvent("click_phone", { location: "footer" })}
+                  onClick={() => {
+                    trackCtaClick({
+                      cta_type: "contact_sales",
+                      cta_label: SITE.phone,
+                      cta_location: "footer",
+                      cta_channel: "phone",
+                    });
+                    trackEvent("click_phone", { location: "footer" });
+                  }}
                   className="hover:text-white transition-colors"
                 >
                   {SITE.phone} (Call / WhatsApp)
@@ -78,7 +103,15 @@ export function Footer() {
                 <Mail className="h-4 w-4 text-cyan-400 shrink-0" />
                 <a
                   href={SITE.emailHref}
-                  onClick={() => trackEvent("click_email", { location: "footer" })}
+                  onClick={() => {
+                    trackCtaClick({
+                      cta_type: "contact_sales",
+                      cta_label: SITE.email,
+                      cta_location: "footer",
+                      cta_channel: "email",
+                    });
+                    trackEvent("click_email", { location: "footer" });
+                  }}
                   className="hover:text-white transition-colors"
                 >
                   {SITE.email}
@@ -158,6 +191,13 @@ export function Footer() {
             <Link href="/contact-us" className="hover:text-slate-300 transition-colors">
               Contact &amp; Factory Audit
             </Link>
+            <button
+              type="button"
+              onClick={openConsentPreferences}
+              className="hover:text-slate-300 transition-colors cursor-pointer"
+            >
+              Cookie Preferences
+            </button>
           </div>
         </div>
       </div>

@@ -68,7 +68,12 @@ export function ApplicationTemplate({ slug }: { slug: string }) {
             <div className="flex flex-wrap gap-3 pt-2">
               <RfqButton
                 label="Get 24h Custom Quote"
-                preset={{ productName: app.title, material: app.recommendedMaterial }}
+                location="application_hero"
+                preset={{
+                  productName: app.title,
+                  productId: app.slug,
+                  material: app.recommendedMaterial,
+                }}
               />
               <Link
                 href="/products"

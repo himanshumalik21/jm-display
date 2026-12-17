@@ -6,6 +6,8 @@ import { ArrowRight, Layers, ShieldCheck } from "lucide-react";
 import { PRODUCTS, ProductItem } from "@/data/products";
 import { WatermarkedMedia } from "./WatermarkedMedia";
 import { useRfq } from "./RfqContext";
+import { trackCtaClick } from "./AnalyticsProvider";
+import type { ProductLine } from "@/lib/analytics";
 
 interface ProductGridProps {
   initialFilter?: string;
@@ -134,13 +136,24 @@ export function ProductGrid({ initialFilter = "All", items = PRODUCTS }: Product
                 </span>
                 <button
                   type="button"
-                  onClick={() =>
+                  onClick={() => {
+                    const line = product.categorySlug as ProductLine;
+                    trackCtaClick({
+                      cta_type: "quote_request",
+                      cta_label: "Quote 24h",
+                      cta_location: "product_card",
+                      cta_channel: "rfq_modal",
+                      product_line: line,
+                      product_id: product.slug,
+                    });
                     openRfq({
                       productName: product.title,
+                      productLine: line,
+                      productId: product.slug,
                       material: product.material,
                       thickness: product.specs.thickness,
-                    })
-                  }
+                    });
+                  }}
                   className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-bold text-white hover:bg-cyan-700 transition-colors cursor-pointer"
                 >
                   <Layers className="h-3.5 w-3.5" />

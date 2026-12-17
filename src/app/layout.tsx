@@ -1,8 +1,10 @@
+import Script from "next/script";
 import type { Metadata } from "next";
 import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
 import { SITE } from "@/data/site";
 import { AnalyticsProvider } from "@/components/AnalyticsProvider";
+import { ConsentBanner } from "@/components/ConsentBanner";
 import { RfqProvider } from "@/components/RfqContext";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -91,6 +93,45 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+        <Script
+          id="consent-mode-v2-default"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){window.dataLayer.push(arguments);}
+                window.gtag = window.gtag || gtag;
+                var stored = null;
+                try {
+                  stored = JSON.parse(window.localStorage.getItem('jm_consent_v2') || 'null');
+                } catch (e) {}
+                var params = new URLSearchParams(window.location.search);
+                var overrideRegion = (params.get('consent_region') || params.get('market_region') || '').toUpperCase();
+                var tz = '';
+                try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+                var isGdprTz = /^(Europe\\/|Atlantic\\/(Reykjavik|Canary|Madeira|Azores)$)/.test(tz);
+                var isGdprOverride = overrideRegion === 'EU' || overrideRegion === 'UK' || overrideRegion === 'EFTA';
+                var isGdpr = overrideRegion ? isGdprOverride : isGdprTz;
+                var analyticsDefault = stored && (stored.analytics_storage === 'granted' || stored.analytics_storage === 'denied')
+                  ? stored.analytics_storage
+                  : (isGdpr ? 'denied' : 'granted');
+                var adsDefault = stored && stored.ad_storage === 'granted' ? 'granted' : 'denied';
+                gtag('set', 'url_passthrough', true);
+                gtag('set', 'ads_data_redaction', true);
+                gtag('consent', 'default', {
+                  analytics_storage: analyticsDefault,
+                  ad_storage: adsDefault,
+                  ad_user_data: adsDefault,
+                  ad_personalization: adsDefault,
+                  functionality_storage: 'granted',
+                  security_storage: 'granted',
+                  wait_for_update: 500
+                });
+              })();
+            `,
+          }}
+        />
         <JsonLd data={orgSchema} />
         <AnalyticsProvider />
         <RfqProvider>
@@ -100,6 +141,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
           <Footer />
           <RfqModal />
+          <ConsentBanner />
         </RfqProvider>
       </body>
     </html>

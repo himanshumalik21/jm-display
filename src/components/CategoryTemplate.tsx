@@ -7,6 +7,7 @@ import { ProductGrid } from "./ProductGrid";
 import { RfqButton } from "./RfqButton";
 import { JsonLd } from "./JsonLd";
 import { SITE } from "@/data/site";
+import type { ProductLine } from "@/lib/analytics";
 
 interface CategoryTemplateProps {
   slug: string;
@@ -90,7 +91,12 @@ export function CategoryTemplate({
             <div className="flex flex-wrap gap-3 pt-2">
               <RfqButton
                 label="Request 24h Custom Quote"
-                preset={{ productName: category.name }}
+                location="category_hero"
+                preset={{
+                  productName: category.name,
+                  productLine: category.slug as ProductLine,
+                  productId: category.slug,
+                }}
               />
               <Link
                 href="/oem-service"

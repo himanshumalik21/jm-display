@@ -1,9 +1,12 @@
 "use client";
 
 import React, { createContext, useContext, useState } from "react";
+import type { ProductLine } from "@/lib/analytics";
 
 export interface RfqPreset {
   productName?: string;
+  productLine?: ProductLine;
+  productId?: string;
   material?: string;
   thickness?: string;
   finish?: string;
