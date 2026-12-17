@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { X, CheckCircle2, Send, MessageSquare, Upload, Clock } from "lucide-react";
+import { X, CheckCircle2, Send, MessageSquare, Upload, Clock, AlertCircle, Loader2 } from "lucide-react";
 import { useRfq } from "./RfqContext";
 import { SITE } from "@/data/site";
 import { TOP_MARKETS } from "@/data/markets";
@@ -21,6 +21,9 @@ export function RfqModal() {
   const [dimensions, setDimensions] = useState("");
   const [notes, setNotes] = useState("");
   const [fileName, setFileName] = useState("");
+  const [botcheck, setBotcheck] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -31,6 +34,8 @@ export function RfqModal() {
     if (preset.productName) {
       setNotes(`Inquiry regarding: ${preset.productName}`);
     }
+    setSubmitting(false);
+    setErrorMsg("");
     setSubmitted(false);
   }, [preset, isOpen]);
 
@@ -45,15 +50,62 @@ export function RfqModal() {
       `Notes: ${notes || "N/A"}`,
     ].join("\n");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    trackEvent("generate_lead", {
-      material,
-      thickness,
-      quantity,
-      country,
-    });
-    setSubmitted(true);
+    if (submitting) return;
+
+    setSubmitting(true);
+    setErrorMsg("");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: SITE.web3formsAccessKey,
+          subject: `New RFQ: ${material} (${quantity || "N/A"} pcs) - ${company || name}`,
+          from_name: `${SITE.brandName} Website RFQ`,
+          replyto: email,
+          botcheck,
+          name,
+          email,
+          company: company || "N/A",
+          country,
+          material,
+          thickness,
+          finish,
+          quantity,
+          dimensions: dimensions || "Per attached file",
+          drawing_file: fileName || "Will email separately",
+          notes: notes || "N/A",
+          summary: buildSummaryText(),
+        }),
+      });
+
+      const data = (await response.json()) as { success?: boolean; message?: string };
+      if (!response.ok || !data?.success) {
+        throw new Error(data?.message || "Unable to submit quote request right now.");
+      }
+
+      trackEvent("generate_lead", {
+        material,
+        thickness,
+        quantity,
+        country,
+      });
+      setSubmitted(true);
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : `Submission failed. Please email ${SITE.email} directly.`
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -103,10 +155,10 @@ export function RfqModal() {
                   <CheckCircle2 className="h-6 w-6 text-emerald-600 shrink-0 mt-0.5" />
                   <div>
                     <h3 className="text-lg font-bold text-slate-900">
-                      Specification Prepared for Our Zhaoqing Engineering Team
+                      Quote Request Sent to Our Zhaoqing Engineering Team
                     </h3>
                     <p className="mt-1 text-sm text-slate-700">
-                      Send this brief directly via Email or WhatsApp below to receive your written quote within 24 hours (include any AI/EPS/PDF/DXF drawing files).
+                      Your specification has been submitted. Our engineering desk will review and reply to <strong>{email}</strong> within 24 hours. Need to send CAD/artwork files (AI, EPS, PDF, DXF, STP) or message urgently?
                     </p>
                   </div>
                 </div>
@@ -138,6 +190,16 @@ export function RfqModal() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  checked={botcheck}
+                  onChange={(e) => setBotcheck(e.target.checked)}
+                  className="hidden"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-semibold text-slate-700 mb-1">
@@ -145,6 +207,7 @@ export function RfqModal() {
                     </label>
                     <input
                       required
+                      name="name"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Alex Chen"
@@ -157,6 +220,7 @@ export function RfqModal() {
                     </label>
                     <input
                       required
+                      name="email"
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
@@ -169,6 +233,7 @@ export function RfqModal() {
                       Company / Brand
                     </label>
                     <input
+                      name="company"
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
                       placeholder="Retail Brand Co."
@@ -301,15 +366,36 @@ export function RfqModal() {
                   />
                 </div>
 
+                {errorMsg && (
+                  <div
+                    role="alert"
+                    className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs text-red-800"
+                  >
+                    <AlertCircle className="h-4 w-4 text-red-600 shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-semibold">{errorMsg}</p>
+                      <p className="mt-1">
+                        You can also send your inquiry directly to{" "}
+                        <a href={SITE.emailHref} className="underline font-semibold">
+                          {SITE.email}
+                        </a>
+                        .
+                      </p>
+                    </div>
+                  </div>
+                )}
+
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
                   <span className="text-xs text-slate-500">
                     NDA available on request · 100% direct factory pricing
                   </span>
                   <button
                     type="submit"
-                    className="min-h-[44px] rounded-xl bg-slate-900 px-6 py-3 text-sm font-bold text-white hover:bg-cyan-700 transition-colors cursor-pointer"
+                    disabled={submitting}
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-sm font-bold text-white hover:bg-cyan-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
                   >
-                    Generate 24h Quote Request
+                    {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
+                    {submitting ? "Submitting Quote Request..." : "Submit 24h Quote Request"}
                   </button>
                 </div>
               </form>
