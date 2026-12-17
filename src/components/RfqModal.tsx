@@ -2,11 +2,26 @@
 
 import React, { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { X, CheckCircle2, Send, MessageSquare, Upload, Clock, AlertCircle, Loader2 } from "lucide-react";
+import {
+  X,
+  CheckCircle2,
+  Send,
+  MessageSquare,
+  Clock,
+  AlertCircle,
+  Loader2,
+  ChevronDown,
+  FileText,
+} from "lucide-react";
 import { useRfq } from "./RfqContext";
 import { SITE } from "@/data/site";
 import { TOP_MARKETS } from "@/data/markets";
 import { trackEvent } from "./AnalyticsProvider";
+
+const FIELD_CLASS =
+  "h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-cyan-600 focus:outline-none focus:ring-2 focus:ring-cyan-500/15 transition-colors";
+const SELECT_CLASS = `${FIELD_CLASS} appearance-none pr-9 cursor-pointer`;
+const LABEL_CLASS = "block text-xs font-semibold text-slate-700 mb-1.5";
 
 export function RfqModal() {
   const { isOpen, preset, closeRfq } = useRfq();
@@ -20,7 +35,6 @@ export function RfqModal() {
   const [quantity, setQuantity] = useState("100");
   const [dimensions, setDimensions] = useState("");
   const [notes, setNotes] = useState("");
-  const [fileName, setFileName] = useState("");
   const [botcheck, setBotcheck] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -45,8 +59,7 @@ export function RfqModal() {
       `Name: ${name || "N/A"} | Company: ${company || "N/A"}`,
       `Email: ${email || "N/A"} | Destination: ${country}`,
       `Material: ${material} | Thickness: ${thickness} | Finish: ${finish}`,
-      `Quantity: ${quantity} pcs | Dimensions: ${dimensions || "Per attached file"}`,
-      `Drawing File: ${fileName || "Will email separately"}`,
+      `Quantity: ${quantity} pcs | Dimensions: ${dimensions || "To be confirmed"}`,
       `Notes: ${notes || "N/A"}`,
     ].join("\n");
 
@@ -78,8 +91,7 @@ export function RfqModal() {
           thickness,
           finish,
           quantity,
-          dimensions: dimensions || "Per attached file",
-          drawing_file: fileName || "Will email separately",
+          dimensions: dimensions || "To be confirmed",
           notes: notes || "N/A",
           summary: buildSummaryText(),
         }),
@@ -158,7 +170,11 @@ export function RfqModal() {
                       Quote Request Sent to Our Zhaoqing Engineering Team
                     </h3>
                     <p className="mt-1 text-sm text-slate-700">
-                      Your specification has been submitted. Our engineering desk will review and reply to <strong>{email}</strong> within 24 hours. Need to send CAD/artwork files (AI, EPS, PDF, DXF, STP) or message urgently?
+                      Your specification has been submitted. Our engineering desk will review and reply to <strong>{email}</strong> within 24 hours. Please send any CAD drawings or artwork files (AI, EPS, PDF, DXF, STP, JPG, PNG) to{" "}
+                      <a href={SITE.emailHref} className="font-semibold underline text-slate-900">
+                        {SITE.email}
+                      </a>{" "}
+                      or via WhatsApp / WeChat (<strong>{SITE.phone}</strong>).
                     </p>
                   </div>
                 </div>
@@ -174,7 +190,7 @@ export function RfqModal() {
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-cyan-700"
                   >
                     <Send className="h-4 w-4" />
-                    Send to {SITE.email}
+                    Send Files to {SITE.email}
                   </a>
                   <a
                     href={`https://wa.me/8618818871070?text=${encodeURIComponent(buildSummaryText())}`}
@@ -184,7 +200,7 @@ export function RfqModal() {
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500"
                   >
                     <MessageSquare className="h-4 w-4" />
-                    Send via WhatsApp ({SITE.phone})
+                    WhatsApp / WeChat ({SITE.phone})
                   </a>
                 </div>
               </div>
@@ -202,7 +218,7 @@ export function RfqModal() {
                 />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className={LABEL_CLASS}>
                       Your Name *
                     </label>
                     <input
@@ -211,11 +227,11 @@ export function RfqModal() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Alex Chen"
-                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-cyan-600 focus:outline-none"
+                      className={FIELD_CLASS}
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className={LABEL_CLASS}>
                       Work Email *
                     </label>
                     <input
@@ -225,11 +241,11 @@ export function RfqModal() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="buyer@company.com"
-                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-cyan-600 focus:outline-none"
+                      className={FIELD_CLASS}
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className={LABEL_CLASS}>
                       Company / Brand
                     </label>
                     <input
@@ -237,133 +253,159 @@ export function RfqModal() {
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
                       placeholder="Retail Brand Co."
-                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-cyan-600 focus:outline-none"
+                      className={FIELD_CLASS}
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className={LABEL_CLASS}>
                       Destination Country
                     </label>
-                    <select
-                      value={country}
-                      onChange={(e) => setCountry(e.target.value)}
-                      className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-cyan-600 focus:outline-none"
-                    >
-                      {TOP_MARKETS.map((m) => (
-                        <option key={m.slug} value={m.country}>
-                          {m.country}
-                        </option>
-                      ))}
-                      <option value="Other / Worldwide">Other / Worldwide</option>
-                    </select>
+                    <div className="relative">
+                      <select
+                        name="country"
+                        value={country}
+                        onChange={(e) => setCountry(e.target.value)}
+                        className={SELECT_CLASS}
+                      >
+                        {TOP_MARKETS.map((m) => (
+                          <option key={m.slug} value={m.country}>
+                            {m.country}
+                          </option>
+                        ))}
+                        <option value="Other / Worldwide">Other / Worldwide</option>
+                      </select>
+                      <ChevronDown
+                        aria-hidden="true"
+                        className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
+                      />
+                    </div>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className={LABEL_CLASS}>
                       Material
                     </label>
-                    <select
-                      value={material}
-                      onChange={(e) => setMaterial(e.target.value)}
-                      className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm"
-                    >
-                      <option>Cast Acrylic (PMMA)</option>
-                      <option>Extruded Acrylic (PMMA)</option>
-                      <option>PVC Foam Board</option>
-                      <option>Rigid PVC Sheet</option>
-                      <option>Acrylic + PVC Hybrid</option>
-                    </select>
+                    <div className="relative">
+                      <select
+                        name="material"
+                        value={material}
+                        onChange={(e) => setMaterial(e.target.value)}
+                        className={SELECT_CLASS}
+                      >
+                        <option>Cast Acrylic (PMMA)</option>
+                        <option>Extruded Acrylic (PMMA)</option>
+                        <option>PVC Foam Board</option>
+                        <option>Rigid PVC Sheet</option>
+                        <option>Acrylic + PVC Hybrid</option>
+                      </select>
+                      <ChevronDown
+                        aria-hidden="true"
+                        className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
+                      />
+                    </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className={LABEL_CLASS}>
                       Thickness
                     </label>
-                    <select
-                      value={thickness}
-                      onChange={(e) => setThickness(e.target.value)}
-                      className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm"
-                    >
-                      {["1mm", "2mm", "3mm", "5mm", "8mm", "10mm", "12mm", "15mm", "20mm+"].map(
-                        (t) => (
-                          <option key={t}>{t}</option>
-                        )
-                      )}
-                    </select>
+                    <div className="relative">
+                      <select
+                        name="thickness"
+                        value={thickness}
+                        onChange={(e) => setThickness(e.target.value)}
+                        className={SELECT_CLASS}
+                      >
+                        {["1mm", "2mm", "3mm", "5mm", "8mm", "10mm", "12mm", "15mm", "20mm+"].map(
+                          (t) => (
+                            <option key={t}>{t}</option>
+                          )
+                        )}
+                      </select>
+                      <ChevronDown
+                        aria-hidden="true"
+                        className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
+                      />
+                    </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className={LABEL_CLASS}>
                       Finish
                     </label>
-                    <select
-                      value={finish}
-                      onChange={(e) => setFinish(e.target.value)}
-                      className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm"
-                    >
-                      <option>Gloss Clear</option>
-                      <option>Matte / Satin</option>
-                      <option>Frosted</option>
-                      <option>Mirror (Silver/Gold)</option>
-                      <option>Holographic / Glitter</option>
-                      <option>Full-Color UV Printed</option>
-                    </select>
+                    <div className="relative">
+                      <select
+                        name="finish"
+                        value={finish}
+                        onChange={(e) => setFinish(e.target.value)}
+                        className={SELECT_CLASS}
+                      >
+                        <option>Gloss Clear</option>
+                        <option>Matte / Satin</option>
+                        <option>Frosted</option>
+                        <option>Mirror (Silver/Gold)</option>
+                        <option>Holographic / Glitter</option>
+                        <option>Full-Color UV Printed</option>
+                      </select>
+                      <ChevronDown
+                        aria-hidden="true"
+                        className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
+                      />
+                    </div>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className={LABEL_CLASS}>
                       Quantity (MOQ 20 pcs · 1 pc sample)
                     </label>
                     <input
+                      name="quantity"
                       value={quantity}
                       onChange={(e) => setQuantity(e.target.value)}
                       placeholder="100"
-                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                      className={FIELD_CLASS}
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className={LABEL_CLASS}>
                       Dimensions (L × W × H mm)
                     </label>
                     <input
+                      name="dimensions"
                       value={dimensions}
                       onChange={(e) => setDimensions(e.target.value)}
                       placeholder="e.g. 300 × 200 × 450 mm"
-                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                      className={FIELD_CLASS}
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    Attach Artwork / Drawing Reference (AI, EPS, PDF, DXF, STP, JPG, PNG)
-                  </label>
-                  <label className="flex cursor-pointer items-center justify-between rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-xs text-slate-600 hover:border-cyan-500">
-                    <span className="inline-flex items-center gap-2">
-                      <Upload className="h-4 w-4 text-cyan-600" />
-                      {fileName || "Select drawing or product reference photo"}
-                    </span>
-                    <input
-                      type="file"
-                      className="hidden"
-                      onChange={(e) => setFileName(e.target.files?.[0]?.name || "")}
-                    />
-                  </label>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className={LABEL_CLASS}>
                     Project Notes / Target Delivery Date
                   </label>
                   <textarea
+                    name="notes"
                     rows={3}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Share shelf load, flat-pack preference, Pantone codes, or event deadline..."
-                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-cyan-600 focus:outline-none focus:ring-2 focus:ring-cyan-500/15 transition-colors"
                   />
+                </div>
+
+                <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-xs text-slate-600">
+                  <FileText className="h-4 w-4 text-cyan-700 shrink-0 mt-0.5" />
+                  <p>
+                    <strong className="text-slate-900">Have CAD drawings or artwork files?</strong>{" "}
+                    Please send AI, EPS, PDF, DXF, STP, or reference photos directly to{" "}
+                    <a href={SITE.emailHref} className="font-semibold text-cyan-700 hover:underline">
+                      {SITE.email}
+                    </a>{" "}
+                    or WhatsApp / WeChat (<strong>{SITE.phone}</strong>).
+                  </p>
                 </div>
 
                 {errorMsg && (
