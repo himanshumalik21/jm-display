@@ -67,6 +67,9 @@ export function RfqModal() {
           onClick={closeRfq}
         >
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="rfq-modal-title"
             initial={{ opacity: 0, y: 18, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
@@ -87,7 +90,7 @@ export function RfqModal() {
               <Clock className="h-3.5 w-3.5 text-cyan-600" />
               {SITE.quoteSla} · MOQ from 20 pcs
             </div>
-            <h2 className="mt-3 text-2xl font-extrabold text-slate-900 tracking-tight">
+            <h2 id="rfq-modal-title" className="mt-3 text-2xl font-extrabold text-slate-900 tracking-tight">
               Request Factory Direct OEM / ODM Quote
             </h2>
             <p className="mt-1 text-sm text-slate-600">
