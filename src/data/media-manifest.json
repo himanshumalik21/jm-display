@@ -1,0 +1,233 @@
+{
+  "products": [
+    {
+      "slug": "emerald-acrylic-cosmetic-display-stand",
+      "width": 1280,
+      "height": 1000
+    },
+    {
+      "slug": "crimson-mirror-lipstick-display-stand",
+      "width": 1280,
+      "height": 1000
+    },
+    {
+      "slug": "multi-tier-white-acrylic-cosmetic-counter-display",
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "slug": "4-tier-skincare-acrylic-counter-riser",
+      "width": 1280,
+      "height": 1591
+    },
+    {
+      "slug": "champagne-gold-skincare-acrylic-display",
+      "width": 1280,
+      "height": 1000
+    },
+    {
+      "slug": "single-sku-clear-acrylic-cosmetic-podium",
+      "width": 1280,
+      "height": 1000
+    },
+    {
+      "slug": "illuminated-mirror-fragrance-acrylic-display",
+      "width": 1280,
+      "height": 1000
+    },
+    {
+      "slug": "black-gold-led-perfume-acrylic-stand",
+      "width": 1280,
+      "height": 1000
+    },
+    {
+      "slug": "luxury-boutique-perfume-acrylic-showcase",
+      "width": 1280,
+      "height": 1280
+    },
+    {
+      "slug": "bio-cell-tiered-skincare-acrylic-stand",
+      "width": 1280,
+      "height": 1280
+    },
+    {
+      "slug": "arch-back-serum-acrylic-counter-display",
+      "width": 1280,
+      "height": 1280
+    },
+    {
+      "slug": "purevibe-4-tier-pvc-countertop-display-rack",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "slug": "aqua-glow-4-tier-floor-pvc-display-stand",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "slug": "petcare-5-tier-floor-standing-pvc-rack",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "slug": "supermarket-snack-floor-pvc-pop-display",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "slug": "petcare-pvc-retail-display-cutout",
+      "width": 1280,
+      "height": 1280
+    },
+    {
+      "slug": "better-life-floor-pvc-display-stand",
+      "width": 1280,
+      "height": 1280
+    },
+    {
+      "slug": "multi-brand-tall-pvc-pop-display-lineup",
+      "width": 1280,
+      "height": 1280
+    },
+    {
+      "slug": "checkout-counter-pvc-acrylic-display-box",
+      "width": 800,
+      "height": 800
+    },
+    {
+      "slug": "blue-countertop-pvc-retail-display-box",
+      "width": 800,
+      "height": 800
+    },
+    {
+      "slug": "red-4-tier-stepped-collectible-display-stand",
+      "width": 1280,
+      "height": 1707
+    },
+    {
+      "slug": "custom-pvc-acrylic-display-collection-a",
+      "width": 800,
+      "height": 800
+    },
+    {
+      "slug": "custom-pvc-acrylic-countertop-tray-collection",
+      "width": 800,
+      "height": 800
+    },
+    {
+      "slug": "tiered-pvc-counter-display-assortment",
+      "width": 800,
+      "height": 800
+    },
+    {
+      "slug": "beverage-snack-floor-pvc-display-racks",
+      "width": 800,
+      "height": 800
+    },
+    {
+      "slug": "4-slot-acrylic-pvc-counter-organizer",
+      "width": 800,
+      "height": 800
+    },
+    {
+      "slug": "3-tier-white-pvc-pharmacy-counter-stand",
+      "width": 800,
+      "height": 800
+    },
+    {
+      "slug": "blue-stepped-pvc-sunscreen-counter-rack",
+      "width": 800,
+      "height": 800
+    },
+    {
+      "slug": "green-die-cut-bottle-holder-pvc-tray",
+      "width": 800,
+      "height": 800
+    },
+    {
+      "slug": "white-pocket-acrylic-pvc-counter-display",
+      "width": 800,
+      "height": 800
+    },
+    {
+      "slug": "4-shelf-peg-ready-pvc-floor-display",
+      "width": 800,
+      "height": 800
+    },
+    {
+      "slug": "nfc-beverage-tall-pvc-floor-stand",
+      "width": 800,
+      "height": 800
+    },
+    {
+      "slug": "spicy-snack-5-tier-pvc-floor-rack",
+      "width": 800,
+      "height": 800
+    },
+    {
+      "slug": "acrylic-cosmetic-display-showcase-grid",
+      "width": 1280,
+      "height": 1000
+    }
+  ],
+  "factory": [
+    {
+      "slug": "cnc-flatbed-cutting-center",
+      "width": 1152,
+      "height": 864
+    },
+    {
+      "slug": "wide-format-uv-flatbed-printers",
+      "width": 1152,
+      "height": 864
+    },
+    {
+      "slug": "co2-laser-cutting-line",
+      "width": 1152,
+      "height": 864
+    },
+    {
+      "slug": "multi-unit-laser-engraving-bay",
+      "width": 1152,
+      "height": 864
+    },
+    {
+      "slug": "screen-printing-ir-drying-tunnel",
+      "width": 1152,
+      "height": 864
+    },
+    {
+      "slug": "assembly-and-1200lux-qc-floor",
+      "width": 1152,
+      "height": 864
+    },
+    {
+      "slug": "virgin-acrylic-pvc-sheet-warehouse",
+      "width": 1152,
+      "height": 864
+    },
+    {
+      "slug": "precision-uv-printing-station",
+      "width": 1152,
+      "height": 864
+    }
+  ],
+  "certifications": [
+    {
+      "slug": "zhaoqing-jimei-software-copyright-cutting",
+      "width": 848,
+      "height": 1200
+    },
+    {
+      "slug": "zhaoqing-jimei-software-copyright-layout",
+      "width": 848,
+      "height": 1200
+    },
+    {
+      "slug": "sgs-rohs-acrylic-material-report",
+      "width": 849,
+      "height": 1200
+    }
+  ]
+}

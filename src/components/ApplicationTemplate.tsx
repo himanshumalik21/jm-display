@@ -1,0 +1,98 @@
+import React from "react";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { APPLICATIONS } from "@/data/applications";
+import { WatermarkedMedia } from "./WatermarkedMedia";
+import { RfqButton } from "./RfqButton";
+import { JsonLd } from "./JsonLd";
+import { SITE } from "@/data/site";
+
+export function ApplicationTemplate({ slug }: { slug: string }) {
+  const app = APPLICATIONS.find((a) => a.slug === slug) || APPLICATIONS[0];
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: app.title,
+    description: app.description,
+    brand: { "@type": "Brand", name: SITE.brandName },
+    manufacturer: { "@type": "Organization", name: SITE.companyEn },
+    material: app.recommendedMaterial,
+  };
+
+  return (
+    <div className="py-12 sm:py-16">
+      <JsonLd data={schema} />
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm">
+          <div className="lg:col-span-7 space-y-5">
+            <nav className="text-xs font-semibold text-slate-500 flex items-center gap-2">
+              <Link href="/" className="hover:text-cyan-700">Home</Link>
+              <span>/</span>
+              <Link href="/applications" className="hover:text-cyan-700">Applications</Link>
+              <span>/</span>
+              <span className="text-slate-900">{app.title}</span>
+            </nav>
+
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight">
+              {app.title}
+            </h1>
+            <p className="text-base font-semibold text-cyan-700">{app.subtitle}</p>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              {app.description}
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div className="rounded-xl bg-slate-50 border border-slate-100 p-3.5">
+                <p className="font-bold uppercase text-slate-400">Thickness Range</p>
+                <p className="mt-1 font-semibold text-slate-900">{app.thickness}</p>
+              </div>
+              <div className="rounded-xl bg-slate-50 border border-slate-100 p-3.5">
+                <p className="font-bold uppercase text-slate-400">Finishes</p>
+                <p className="mt-1 font-semibold text-slate-900">{app.finishes}</p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2 pt-1">
+              {app.useCases.map((u) => (
+                <span
+                  key={u}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200/70 px-3 py-1 text-xs font-semibold text-emerald-800"
+                >
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  {u}
+                </span>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap gap-3 pt-2">
+              <RfqButton
+                label="Get 24h Custom Quote"
+                preset={{ productName: app.title, material: app.recommendedMaterial }}
+              />
+              <Link
+                href="/products"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-800 hover:border-cyan-600"
+              >
+                Full Product Catalog
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+              <WatermarkedMedia
+                srcBase={app.image}
+                alt={app.title}
+                width={800}
+                height={600}
+                priority
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
