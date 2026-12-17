@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { CategoryTemplate } from "@/components/CategoryTemplate";
-import { SITE } from "@/data/site";
+import { buildHreflangAlternates } from "@/data/locales";
 
 export const metadata: Metadata = {
   title: "Custom Acrylic Gifts, Photo Blocks & Corporate Awards",
   description:
     "Custom laser-cut acrylic photo blocks, frames, trophies, keychains, and promotional keepsakes starting at 20 pcs per design.",
-  alternates: { canonical: `${SITE.domain}/gifts` },
+  alternates: buildHreflangAlternates("/gifts", "/gifts"),
 };
 
 export default function GiftsPage() {

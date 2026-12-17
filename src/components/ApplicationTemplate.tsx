@@ -5,10 +5,27 @@ import { APPLICATIONS } from "@/data/applications";
 import { WatermarkedMedia } from "./WatermarkedMedia";
 import { RfqButton } from "./RfqButton";
 import { JsonLd } from "./JsonLd";
+import { ProductLineHubLinks } from "./ProductLineHubLinks";
 import { SITE } from "@/data/site";
+import type { ProductLine } from "@/lib/analytics";
+
+const PARENT_HUB_BY_APP: Record<string, { slug: ProductLine; label: string }> = {
+  "acrylic-wedding-signs": { slug: "wedding-events", label: "Wedding & Events" },
+  "acrylic-table-cards": { slug: "wedding-events", label: "Wedding & Events" },
+  "custom-acrylic-signs": { slug: "display-signage", label: "Display & Signage" },
+  "acrylic-sign-holders": { slug: "display-signage", label: "Display & Signage" },
+  "acrylic-photo-blocks": { slug: "gifts", label: "Gifts & Promotional Pieces" },
+  "acrylic-badges": { slug: "ip-anime", label: "IP & Anime Merchandise" },
+  "acrylic-keychains": { slug: "ip-anime", label: "IP & Anime Merchandise" },
+  "tcg-card-display-cases": { slug: "ip-anime", label: "IP & Anime Merchandise" },
+};
 
 export function ApplicationTemplate({ slug }: { slug: string }) {
   const app = APPLICATIONS.find((a) => a.slug === slug) || APPLICATIONS[0];
+  const parentHub = PARENT_HUB_BY_APP[app.slug] || {
+    slug: "acrylic-display-stands" as ProductLine,
+    label: "Acrylic & PVC Display Stands",
+  };
 
   const schema = {
     "@context": "https://schema.org",
@@ -26,10 +43,12 @@ export function ApplicationTemplate({ slug }: { slug: string }) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm">
           <div className="lg:col-span-7 space-y-5">
-            <nav className="text-xs font-semibold text-slate-500 flex items-center gap-2">
+            <nav className="text-xs font-semibold text-slate-500 flex flex-wrap items-center gap-2">
               <Link href="/" className="hover:text-cyan-700">Home</Link>
               <span>/</span>
-              <Link href="/applications" className="hover:text-cyan-700">Applications</Link>
+              <Link href={`/${parentHub.slug}`} className="hover:text-cyan-700">
+                {parentHub.label}
+              </Link>
               <span>/</span>
               <span className="text-slate-900">{app.title}</span>
             </nav>
@@ -71,15 +90,16 @@ export function ApplicationTemplate({ slug }: { slug: string }) {
                 location="application_hero"
                 preset={{
                   productName: app.title,
+                  productLine: parentHub.slug,
                   productId: app.slug,
                   material: app.recommendedMaterial,
                 }}
               />
               <Link
-                href="/products"
+                href={`/${parentHub.slug}`}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-800 hover:border-cyan-600"
               >
-                Full Product Catalog
+                All {parentHub.label}
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -97,6 +117,11 @@ export function ApplicationTemplate({ slug }: { slug: string }) {
             </div>
           </div>
         </div>
+
+        <ProductLineHubLinks
+          activeSlug={parentHub.slug}
+          heading="Parent Hub & Sibling Product Lines"
+        />
       </div>
     </div>
   );

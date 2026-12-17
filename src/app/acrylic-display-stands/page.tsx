@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { CategoryTemplate } from "@/components/CategoryTemplate";
-import { SITE } from "@/data/site";
+import { buildHreflangAlternates } from "@/data/locales";
 
 export const metadata: Metadata = {
   title: "Acrylic & PVC Display Stands — Countertop, Floor POP & Pegboard",
   description:
     "Direct factory supplier of custom acrylic display stands, tiered cosmetic risers, and heavy-load PVC foam board floor POP racks. Itemized quote in 24 hours.",
-  alternates: { canonical: `${SITE.domain}/acrylic-display-stands` },
+  alternates: buildHreflangAlternates("/acrylic-display-stands", "/acrylic-display-stands"),
 };
 
 export default function AcrylicDisplayStandsPage() {

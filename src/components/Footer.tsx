@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Mail, MapPin, Phone, ShieldCheck, Globe2, ArrowUpRight, MessageCircle } from "lucide-react";
 import { SITE } from "@/data/site";
 import { TOP_MARKETS } from "@/data/markets";
+import { LOCALE_HUBS } from "@/data/locales";
 import { JmLogo } from "./JmLogo";
 import { WeChatButton } from "./WeChatButton";
 import { useRfq } from "./RfqContext";
@@ -136,8 +137,8 @@ export function Footer() {
               <li><Link href="/gifts" className="hover:text-cyan-300 transition-colors">Gifts &amp; Photo Blocks</Link></li>
               <li><Link href="/ip-anime" className="hover:text-cyan-300 transition-colors">IP &amp; Anime Merchandise</Link></li>
               <li><Link href="/wedding-events" className="hover:text-cyan-300 transition-colors">Wedding &amp; Events</Link></li>
-              <li><Link href="/tcg-card-display-cases" className="hover:text-cyan-300 transition-colors">TCG Card Display Cases</Link></li>
-              <li><Link href="/acrylic-sign-holders" className="hover:text-cyan-300 transition-colors">Sign &amp; Card Holders</Link></li>
+              <li><Link href="/products" className="hover:text-cyan-300 transition-colors">All Custom Products (24+)</Link></li>
+              <li><Link href="/applications" className="hover:text-cyan-300 transition-colors">Application Directory</Link></li>
             </ul>
           </div>
 
@@ -173,10 +174,29 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-            <div className="mt-4 pt-3 border-t border-slate-800/80 text-xs text-slate-400">
+            <div className="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
+              <Link href="/markets" className="hover:text-cyan-300">All Markets</Link>
+              <span>·</span>
               <Link href="/sitemap.xml" className="hover:text-cyan-300">sitemap.xml</Link>
             </div>
           </div>
+        </div>
+
+        {/* Regional Subdirectory Editions (Equal-Equity International SEO) */}
+        <div className="py-5 border-b border-slate-800/80 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-slate-400">
+          <span className="font-bold uppercase tracking-wider text-slate-300 mr-1">
+            Regional Editions:
+          </span>
+          {LOCALE_HUBS.map((loc) => (
+            <Link
+              key={loc.slug}
+              href={`/${loc.slug}`}
+              hrefLang={loc.hreflang}
+              className="hover:text-cyan-300 transition-colors"
+            >
+              {loc.nativeName}
+            </Link>
+          ))}
         </div>
 
         {/* Bottom Compliance & Legal */}

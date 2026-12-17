@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { CategoryTemplate } from "@/components/CategoryTemplate";
-import { SITE } from "@/data/site";
+import { buildHreflangAlternates } from "@/data/locales";
 
 export const metadata: Metadata = {
   title: "Acrylic Wedding Signs, Seating Charts & Event Signage",
   description:
     "Custom arched, frosted, mirror, and clear acrylic welcome signs, table numbers, place cards, and invitations shipped worldwide.",
-  alternates: { canonical: `${SITE.domain}/wedding-events` },
+  alternates: buildHreflangAlternates("/wedding-events", "/wedding-events"),
 };
 
 export default function WeddingEventsPage() {

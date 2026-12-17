@@ -6,6 +6,7 @@ import { WatermarkedMedia } from "./WatermarkedMedia";
 import { ProductGrid } from "./ProductGrid";
 import { RfqButton } from "./RfqButton";
 import { JsonLd } from "./JsonLd";
+import { ProductLineHubLinks } from "./ProductLineHubLinks";
 import { SITE } from "@/data/site";
 import type { ProductLine } from "@/lib/analytics";
 
@@ -128,6 +129,12 @@ export function CategoryTemplate({
           </h2>
           <ProductGrid initialFilter={defaultMaterialFilter} items={matchingProducts} />
         </div>
+
+        {/* Equal-Equity Sibling Product Lines & Regional Editions */}
+        <ProductLineHubLinks
+          activeSlug={category.slug}
+          heading="Explore Sibling Manufacturing Product Lines"
+        />
       </div>
     </div>
   );

@@ -29,7 +29,8 @@
 - Supported Files: AI, CDR, EPS, PDF, SVG, PSD, PNG, JPG, TIFF, STP, DWG, DXF, STL, OBJ
 - Solutions: [OEM Manufacturing](https://jm-display.com/oem-service) | [ODM 48h 3D Design](https://jm-display.com/odm-service) | [Quality Control & Certifications](https://jm-display.com/quality-control)
 
-## Global Export Markets (Top 10 Importing Countries)
+## Global Export Markets & Regional Hubs
 - [Global Markets Hub](https://jm-display.com/markets)
 - [United States](https://jm-display.com/markets/united-states) | [Vietnam](https://jm-display.com/markets/vietnam) | [India](https://jm-display.com/markets/india) | [Germany](https://jm-display.com/markets/germany) | [United Kingdom](https://jm-display.com/markets/united-kingdom)
-- [Japan](https://jm-display.com/markets/japan) | [United Arab Emirates](https://jm-display.com/markets/united-arab-emirates) | [Australia](https://jm-display.com/markets/australia) | [Canada](https://jm-display.com/markets/canada) | [France](https://jm-display.com/markets/france)
+- [Japan](https://jm-display.com/markets/japan) | [South Korea](https://jm-display.com/markets/south-korea) | [United Arab Emirates](https://jm-display.com/markets/united-arab-emirates) | [Australia](https://jm-display.com/markets/australia) | [Canada](https://jm-display.com/markets/canada) | [France](https://jm-display.com/markets/france)
+- Regional Subdirectory Editions: [/en-us](https://jm-display.com/en-us) | [/en-ca](https://jm-display.com/en-ca) | [/fr-ca](https://jm-display.com/fr-ca) | [/en-gb](https://jm-display.com/en-gb) | [/de](https://jm-display.com/de) | [/fr](https://jm-display.com/fr) | [/es](https://jm-display.com/es) | [/it](https://jm-display.com/it) | [/nl](https://jm-display.com/nl) | [/ja](https://jm-display.com/ja) | [/ko](https://jm-display.com/ko) | [/en-au](https://jm-display.com/en-au) | [/en-vn](https://jm-display.com/en-vn) | [/en-in](https://jm-display.com/en-in)

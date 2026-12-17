@@ -19,4 +19,5 @@
 ## 3. Compliance & Logistics
 - Standards: EU RoHS Directive (EU) 2015/863 (SGS CANEC24005062401), REACH, California Proposition 65, ISO 2859-1 AQL sampling, ISTA transit packaging.
 - Shipping: Express DHL/FedEx/UPS (3–7 working days), Air Freight (7–12 working days), Ocean Freight FOB Guangzhou/Nansha/Shenzhen (14–40 days).
-- Export Markets: United States, Vietnam, India, Germany, United Kingdom, Japan, United Arab Emirates, Australia, Canada, France.
+- Export Markets: United States, Vietnam, India, Germany, United Kingdom, Japan, South Korea, United Arab Emirates, Australia, Canada, France.
+- Regional Hubs: /en-us, /en-ca, /fr-ca, /en-gb, /de, /fr, /es, /it, /nl, /ja, /ko, /en-au, /en-vn, /en-in.

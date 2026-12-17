@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -21,6 +22,11 @@ import { MaterialSpecifier } from "@/components/MaterialSpecifier";
 import { NumberTicker } from "@/components/NumberTicker";
 import { RfqButton } from "@/components/RfqButton";
 import { JsonLd } from "@/components/JsonLd";
+import { buildHreflangAlternates } from "@/data/locales";
+
+export const metadata: Metadata = {
+  alternates: buildHreflangAlternates("", "/"),
+};
 
 const FACTORY_HIGHLIGHTS = [
   {
@@ -466,7 +472,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {TOP_MARKETS.map((m) => (
               <Link
                 key={m.slug}
@@ -485,6 +491,19 @@ export default function HomePage() {
                 <p className="mt-1 text-xs text-slate-400 line-clamp-2">{m.transitSea}</p>
               </Link>
             ))}
+            <Link
+              href="/markets"
+              className="group rounded-2xl border border-cyan-500/40 bg-cyan-950/30 p-4 hover:border-cyan-400 hover:bg-cyan-950/50 transition-all flex flex-col justify-between"
+            >
+              <span className="text-xs font-bold text-cyan-300">Regional Hubs · 14 Locales</span>
+              <div>
+                <h3 className="mt-2 text-base font-bold text-white group-hover:text-cyan-300 flex items-center gap-1.5">
+                  All Export Markets
+                  <ArrowRight className="h-4 w-4" />
+                </h3>
+                <p className="mt-1 text-xs text-slate-300">US, EU, UK, JP, KR, CA, AU, VN &amp; IN</p>
+              </div>
+            </Link>
           </div>
         </div>
       </section>

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import { BookOpen, CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, BookOpen, CheckCircle2 } from "lucide-react";
 import { GUIDES } from "@/data/resources";
 import { RfqButton } from "@/components/RfqButton";
+import { ProductLineHubLinks } from "@/components/ProductLineHubLinks";
 import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -64,9 +66,27 @@ export default function ResourcesPage() {
                   <p key={idx}>{p}</p>
                 ))}
               </div>
+
+              <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs">
+                <span className="font-bold text-slate-500 uppercase tracking-wider mr-1">
+                  Related Product Hubs:
+                </span>
+                {g.relatedLinks.map((rl) => (
+                  <Link
+                    key={rl.href}
+                    href={rl.href}
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-semibold text-cyan-800 hover:border-cyan-500 hover:bg-white"
+                  >
+                    {rl.label}
+                    <ArrowRight className="h-3 w-3" />
+                  </Link>
+                ))}
+              </div>
             </article>
           ))}
         </div>
+
+        <ProductLineHubLinks heading="Browse All Five Equal-Priority Product Lines" />
 
         <div className="rounded-3xl bg-slate-950 text-white p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>

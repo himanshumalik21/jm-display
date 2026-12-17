@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { CategoryTemplate } from "@/components/CategoryTemplate";
-import { SITE } from "@/data/site";
+import { buildHreflangAlternates } from "@/data/locales";
 
 export const metadata: Metadata = {
   title: "Display & Signage — Acrylic & PVC POP Fixtures",
   description:
     "Custom acrylic signs, PVC POP display boards, retail counter boxes, and dimensional lettering with full-color UV & screen printing. MOQ 20 pcs.",
-  alternates: { canonical: `${SITE.domain}/display-signage` },
+  alternates: buildHreflangAlternates("/display-signage", "/display-signage"),
 };
 
 export default function DisplaySignagePage() {

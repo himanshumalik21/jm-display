@@ -7,6 +7,7 @@ export interface CaseStudy {
   solution: string;
   results: string[];
   market: string;
+  relatedLinks: { label: string; href: string }[];
 }
 
 export interface GuideArticle {
@@ -18,6 +19,7 @@ export interface GuideArticle {
   excerpt: string;
   keyTakeaways: string[];
   body: string[];
+  relatedLinks: { label: string; href: string }[];
 }
 
 export interface FaqItem {
@@ -42,6 +44,10 @@ export const CASE_STUDIES: CaseStudy[] = [
       "100% sell-through within 2 hours of retail launch",
     ],
     market: "Japan",
+    relatedLinks: [
+      { label: "IP & Anime Merchandise Hub", href: "/ip-anime" },
+      { label: "Japan Export Market Guide", href: "/markets/japan" },
+    ],
   },
   {
     slug: "uk-event-agency-rush-800-cards",
@@ -58,6 +64,11 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Zero breakage in transit via interleaved foam separation",
     ],
     market: "United Kingdom",
+    relatedLinks: [
+      { label: "Wedding & Events Hub", href: "/wedding-events" },
+      { label: "Acrylic Table Cards", href: "/acrylic-table-cards" },
+      { label: "UK Export Market Guide", href: "/markets/united-kingdom" },
+    ],
   },
   {
     slug: "us-skincare-chain-pvc-acrylic-rollout",
@@ -74,6 +85,11 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Consistent store rollout across 400+ U.S. & Canadian retail doors",
     ],
     market: "United States & Canada",
+    relatedLinks: [
+      { label: "Acrylic & PVC Display Stands Hub", href: "/acrylic-display-stands" },
+      { label: "USA Export Guide", href: "/markets/united-states" },
+      { label: "Canada Export Guide", href: "/markets/canada" },
+    ],
   },
 ];
 
@@ -96,6 +112,11 @@ export const GUIDES: GuideArticle[] = [
       "Extruded acrylic is pushed continuously through rollers, offering tighter thickness uniformity (±5%) at lower sheet cost—ideal for thinner 1mm–3mm sign holders or heat-bent counter frames where edge polishing is secondary.",
       "For tall floor-standing POP displays carrying bottled beverages, snacks, or pet care packs, rigid PVC foam board (typically 10mm–18mm) delivers unmatched stiffness-to-weight ratio, full waterproof durability against retail floor cleaning, and tool-free knock-down slots that cut international ocean freight volume in half.",
     ],
+    relatedLinks: [
+      { label: "Acrylic & PVC Display Stands", href: "/acrylic-display-stands" },
+      { label: "Display & Signage", href: "/display-signage" },
+      { label: "Gifts & Photo Blocks", href: "/gifts" },
+    ],
   },
   {
     slug: "why-20-piece-moq-matters",
@@ -113,6 +134,11 @@ export const GUIDES: GuideArticle[] = [
     body: [
       "Unlike injection molding—which demands thousands of dollars in steel tooling—custom acrylic and PVC fabrication relies on CO2 laser cutting and CNC routing directly from your CAD or vector drawing.",
       "Starting at 20 pieces per design allows our technicians to calibrate laser kerf, print registration jigs, and diamond-polishing heads cleanly without inflating unit prices. Need to validate fit or Pantone color before committing? We cut single-unit physical prototypes in 3–5 days and credit the sample fee toward production.",
+    ],
+    relatedLinks: [
+      { label: "IP & Anime Merchandise", href: "/ip-anime" },
+      { label: "Wedding & Events Signage", href: "/wedding-events" },
+      { label: "OEM Manufacturing Specs", href: "/oem-service" },
     ],
   },
   {
@@ -132,6 +158,11 @@ export const GUIDES: GuideArticle[] = [
       "Multi-store retailers across North America, Europe, and APAC are phasing out single-use corrugated displays that sag under humidity and store cleaning. Waterproof PVC foam board towers paired with crystal acrylic risers last 10× longer in-store.",
       "By engineering interchangeable magnetic or slotted headers, brands keep the core structural display on the retail floor while swapping promotional artwork quarterly—lowering total cost per campaign and eliminating repeated freight.",
     ],
+    relatedLinks: [
+      { label: "Display & Signage Hub", href: "/display-signage" },
+      { label: "Acrylic & PVC Display Stands", href: "/acrylic-display-stands" },
+      { label: "Global Markets We Serve", href: "/markets" },
+    ],
   },
   {
     slug: "custom-acrylic-supplier-red-flags",
@@ -149,6 +180,11 @@ export const GUIDES: GuideArticle[] = [
     body: [
       "Specification drift on repeat runs—such as substituting recycled regrind acrylic for virgin MMA, or downgrading sheet thickness from 5mm to 4mm—is the #1 hidden cost in cross-border display sourcing.",
       "At Zhaoqing Jimei Screen Printing Co., Ltd., every approved drawing and physical golden sample is archived by SKU. Incoming raw sheets are checked against RoHS/REACH standards, and every production lot passes 6-stage IQC-to-OQC inspection under ISO 2859-1 AQL sampling.",
+    ],
+    relatedLinks: [
+      { label: "6-Stage QC & Certifications", href: "/quality-control" },
+      { label: "Gifts & Awards Hub", href: "/gifts" },
+      { label: "Full Product Catalog", href: "/products" },
     ],
   },
 ];

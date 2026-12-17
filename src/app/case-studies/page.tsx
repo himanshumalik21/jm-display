@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import { CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { CASE_STUDIES } from "@/data/resources";
 import { RfqButton } from "@/components/RfqButton";
+import { ProductLineHubLinks } from "@/components/ProductLineHubLinks";
 import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -62,9 +64,26 @@ export default function CaseStudiesPage() {
                   </li>
                 ))}
               </ul>
+              <div className="pt-2 flex flex-wrap items-center gap-2 text-xs">
+                <span className="font-bold text-slate-500 uppercase tracking-wider mr-1">
+                  Product &amp; Market Hubs:
+                </span>
+                {cs.relatedLinks.map((rl) => (
+                  <Link
+                    key={rl.href}
+                    href={rl.href}
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-semibold text-cyan-800 hover:border-cyan-500 hover:bg-white"
+                  >
+                    {rl.label}
+                    <ArrowRight className="h-3 w-3" />
+                  </Link>
+                ))}
+              </div>
             </article>
           ))}
         </div>
+
+        <ProductLineHubLinks heading="Explore Related Product Lines" />
 
         <div className="text-center">
           <RfqButton label="Discuss Your Project — 24h Quote" />

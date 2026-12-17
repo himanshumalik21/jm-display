@@ -278,4 +278,30 @@ export const TOP_MARKETS: ExportMarket[] = [
     portRoute: "Zhaoqing -> Yantian -> Le Havre",
     hsCodes: ["3926.90", "3920.51"],
   },
+  {
+    slug: "south-korea",
+    country: "South Korea",
+    code: "KR",
+    locale: "ko-KR",
+    rank: 11,
+    region: "East Asia",
+    headline: "K-Beauty Cosmetic Risers, Pop-Up POP Displays & Character Merch for South Korea",
+    summary:
+      "Direct 2–4 day express and 3–6 day sea transit from Guangdong to Seoul & Incheon—engineered for K-beauty flagship counters, Seongsu pop-up stores, Olive Young-grade retail fixtures, and K-pop / webtoon acrylic standees.",
+    topDemand: [
+      "Tiered optical cast acrylic skincare, lip tint & cushion display risers",
+      "Double-sided UV-printed K-pop, idol & webtoon acrylic standees and keychains",
+      "Modular waterproof PVC foam board pop-up store & convenience retail displays",
+    ],
+    complianceNotes: [
+      "KC-aligned non-toxic phthalate-free virgin PMMA & rigid PVC sheets",
+      "1200-lux surface polish inspection with protective dual-side PE masking film",
+      "Korea-China FTA origin documentation supporting customs duty reduction at Incheon",
+    ],
+    transitAir: "2–3 working days Express / Air to Incheon (ICN)",
+    transitSea: "4–7 days fast Ro-Ro / Container to Incheon / Busan",
+    incoterms: ["FOB Nansha/Yantian", "CIF Incheon/Busan", "DDP Seoul"],
+    portRoute: "Zhaoqing -> Nansha / Yantian -> Incheon / Busan",
+    hsCodes: ["3926.90", "3920.51"],
+  },
 ];

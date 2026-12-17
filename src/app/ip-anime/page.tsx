@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { CategoryTemplate } from "@/components/CategoryTemplate";
-import { SITE } from "@/data/site";
+import { buildHreflangAlternates } from "@/data/locales";
 
 export const metadata: Metadata = {
   title: "IP & Anime Acrylic Standees, Badges & TCG Card Cases",
   description:
     "OEM acrylic character standees, holographic keychains, badges, clear cards, and UV-shielded TCG card display cases for IP brands.",
-  alternates: { canonical: `${SITE.domain}/ip-anime` },
+  alternates: buildHreflangAlternates("/ip-anime", "/ip-anime"),
 };
 
 export default function IpAnimePage() {
