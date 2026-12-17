@@ -27,39 +27,59 @@ export default function AboutUsPage() {
   return (
     <div className="py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm">
-          <div className="lg:col-span-7 space-y-5">
-            <span className="text-xs font-bold uppercase tracking-widest text-cyan-700">
-              Established {SITE.foundedYear} · {SITE.companyCn}
-            </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight">
-              {SITE.companyEn}
-            </h1>
-            <p className="text-base text-slate-600 leading-relaxed">
-              Led by General Manager <strong>{SITE.generalManager}</strong> (BA, Hong Kong Baptist University; MS in Marketing, Fordham University New York), JM Display carries forward over 30 years of family-owned manufacturing craftsmanship founded in 1992.
-            </p>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              We bridge time-honored precision hand-screen printing with modern 50+ CO2 laser cutters, 30+ CNC engraving centers, and 20+ industrial UV flatbed printers inside our 5,000㎡ Zhaoqing workshop—delivering direct factory quality to retail brands, agencies, and distributors in 50+ countries.
-            </p>
-            <div className="flex items-start gap-2.5 rounded-2xl bg-slate-50 border border-slate-200 p-4 text-xs text-slate-700">
-              <MapPin className="h-4 w-4 text-cyan-700 shrink-0 mt-0.5" />
-              <div>
-                <p className="font-bold text-slate-900">Factory Location</p>
-                <p>{SITE.address}</p>
+        <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-sm space-y-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <span className="text-xs font-bold uppercase tracking-widest text-cyan-700">
+                Established {SITE.foundedYear} · {SITE.companyCn}
+              </span>
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight">
+                {SITE.companyEn}
+              </h1>
+              <p className="text-base text-slate-600 leading-relaxed">
+                Founded in {SITE.foundedYear}, JM Display operates a purpose-built <strong>5,000㎡ integrated manufacturing campus</strong> in Zhaoqing, Guangdong—purposefully organized for high-precision acrylic (PMMA) and PVC foam board display fabrication under one roof with zero outsourcing.
+              </p>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Our production floor houses <strong>50+ CO2 laser cutters</strong>, <strong>30+ CNC engraving centers</strong>, <strong>20+ industrial UV flatbed printers</strong>, dedicated silk-screen and IR curing lines, diamond flame polishing bays, and 1,200-lux QC inspection stations—delivering consistent, factory-direct quality to retail brands, agencies, and distributors in 50+ countries.
+              </p>
+              <div className="flex items-start gap-2.5 rounded-2xl bg-slate-50 border border-slate-200 p-4 text-xs text-slate-700">
+                <MapPin className="h-4 w-4 text-cyan-700 shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-bold text-slate-900">Factory Location</p>
+                  <p>{SITE.address}</p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <RfqButton label="Contact Our Factory Team" />
+                <Link
+                  href="/quality-control"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-800 hover:border-cyan-600"
+                >
+                  View Certifications &amp; QC
+                </Link>
               </div>
             </div>
-            <div className="flex flex-wrap gap-3">
-              <RfqButton label="Contact Our Factory Team" />
-              <Link
-                href="/quality-control"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-800 hover:border-cyan-600"
-              >
-                View Certifications &amp; QC
-              </Link>
+
+            <div className="lg:col-span-6">
+              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm">
+                <div className="relative aspect-[4/3] bg-slate-100">
+                  <WatermarkedMedia
+                    srcBase="/media/factory/zhaoqing-manufacturing-facility-exterior"
+                    alt="Zhaoqing Jimei Screen Printing Co., Ltd. 5,000㎡ acrylic and PVC display manufacturing campus exterior"
+                    width={1152}
+                    height={864}
+                    priority
+                  />
+                </div>
+                <div className="flex items-center justify-between gap-3 bg-slate-50 px-4 py-3 border-t border-slate-200 text-xs">
+                  <span className="font-bold text-slate-900">Zhaoqing Manufacturing Campus (5,000㎡)</span>
+                  <span className="text-slate-600">Laser · CNC · UV · Silk-Screen · QC</span>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div className="lg:col-span-5 grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-2 border-t border-slate-100">
             <div className="rounded-2xl bg-slate-950 text-white p-5">
               <Factory className="h-6 w-6 text-cyan-400 mb-2" />
               <p className="text-3xl font-extrabold">5,000㎡</p>

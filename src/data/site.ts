@@ -17,7 +17,6 @@ export const SITE = {
   address:
     "Shuibian Village Industrial Park, Jindu Town, Gaoyao District, Zhaoqing City, Guangdong, China",
   foundedYear: 1992,
-  generalManager: "Yingyi Fu",
   analytics: {
     gtmId: "GTM-P4NDRXZF",
     ga4Id: "G-5QCKDTYJ76",

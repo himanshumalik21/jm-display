@@ -173,6 +173,11 @@
   ],
   "factory": [
     {
+      "slug": "zhaoqing-manufacturing-facility-exterior",
+      "width": 1152,
+      "height": 864
+    },
+    {
       "slug": "cnc-flatbed-cutting-center",
       "width": 1152,
       "height": 864
