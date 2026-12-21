@@ -1065,14 +1065,15 @@ export function buildHreflangAlternates(
   suffixPath: "" | `/${EqualProductLineSlug}`,
   canonicalPath: string
 ) {
+  const normalizedCanonicalPath = canonicalPath === "/" ? "" : canonicalPath;
   const languages: Record<string, string> = {
-    "x-default": `${SITE.domain}${suffixPath || "/"}`,
+    "x-default": `${SITE.domain}${suffixPath}`,
   };
   for (const loc of LOCALE_HUBS) {
     languages[loc.hreflang] = `${SITE.domain}/${loc.slug}${suffixPath}`;
   }
   return {
-    canonical: `${SITE.domain}${canonicalPath}`,
+    canonical: `${SITE.domain}${normalizedCanonicalPath}`,
     languages,
   };
 }
