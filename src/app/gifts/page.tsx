@@ -8,7 +8,7 @@ export const metadata: Metadata = buildPageSeo({
   description:
     "Diamond-polished 10–30mm cast acrylic photo blocks, frames, corporate awards, keychains & branded promotional keepsakes from 20 pcs.",
   canonicalPath: "/gifts",
-  imagePath: "/media/products/single-sku-clear-acrylic-cosmetic-podium.webp",
+  imagePath: "/media/products/freestanding-double-layer-uv-acrylic-art-block.webp",
   languages: buildHreflangAlternates("/gifts", "/gifts").languages,
 });
 

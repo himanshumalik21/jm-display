@@ -7,6 +7,7 @@ import { ProductGrid } from "./ProductGrid";
 import { RfqButton } from "./RfqButton";
 import { JsonLd } from "./JsonLd";
 import { ProductLineHubLinks } from "./ProductLineHubLinks";
+import { AcrylicBlockShowcase } from "./AcrylicBlockShowcase";
 import { SITE } from "@/data/site";
 import type { ProductLine } from "@/lib/analytics";
 
@@ -130,17 +131,30 @@ export function CategoryTemplate({
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-md">
+            <div
+              className={`relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 shadow-md ${
+                slug === "ip-anime" || slug === "gifts" ? "bg-white p-2" : "bg-slate-100"
+              }`}
+            >
               <WatermarkedMedia
                 srcBase={category.heroImage}
                 alt={category.name}
                 width={900}
                 height={675}
+                imgClassName={
+                  slug === "ip-anime" || slug === "gifts"
+                    ? "h-full w-full object-contain"
+                    : "h-full w-full object-cover"
+                }
                 priority
               />
             </div>
           </div>
         </div>
+
+        {(slug === "ip-anime" || slug === "gifts") && (
+          <AcrylicBlockShowcase productLine={category.slug as ProductLine} />
+        )}
 
         {/* Filterable Products */}
         <div>

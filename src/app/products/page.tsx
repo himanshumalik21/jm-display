@@ -8,7 +8,7 @@ import { buildPageSeo } from "@/lib/seo";
 export const metadata: Metadata = buildPageSeo({
   title: "Custom Acrylic & PVC Display Catalog",
   description:
-    "Browse 34 custom acrylic risers, PVC foam board floor POP racks, pegboard displays, cosmetic stands & commercial signage. MOQ 20 pcs factory direct.",
+    "Browse 38 custom acrylic risers, 15mm UV acrylic art blocks, PVC foam board floor POP racks, pegboard displays & commercial signage. MOQ 20 pcs factory direct.",
   canonicalPath: "/products",
 });
 

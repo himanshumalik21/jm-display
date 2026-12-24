@@ -6,6 +6,7 @@ import { WatermarkedMedia } from "./WatermarkedMedia";
 import { RfqButton } from "./RfqButton";
 import { JsonLd } from "./JsonLd";
 import { ProductLineHubLinks } from "./ProductLineHubLinks";
+import { AcrylicBlockShowcase } from "./AcrylicBlockShowcase";
 import { SITE } from "@/data/site";
 import type { ProductLine } from "@/lib/analytics";
 
@@ -138,17 +139,30 @@ export function ApplicationTemplate({ slug }: { slug: string }) {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+            <div
+              className={`relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 ${
+                slug === "acrylic-photo-blocks" ? "bg-white p-2" : "bg-slate-100"
+              }`}
+            >
               <WatermarkedMedia
                 srcBase={app.image}
                 alt={app.title}
                 width={800}
                 height={600}
+                imgClassName={
+                  slug === "acrylic-photo-blocks"
+                    ? "h-full w-full object-contain"
+                    : "h-full w-full object-cover"
+                }
                 priority
               />
             </div>
           </div>
         </div>
+
+        {slug === "acrylic-photo-blocks" && (
+          <AcrylicBlockShowcase productLine={parentHub.slug} />
+        )}
 
         <ProductLineHubLinks
           activeSlug={parentHub.slug}

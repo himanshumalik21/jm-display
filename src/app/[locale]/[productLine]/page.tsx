@@ -16,6 +16,7 @@ import { WatermarkedMedia } from "@/components/WatermarkedMedia";
 import { ProductGrid } from "@/components/ProductGrid";
 import { ProductLineHubLinks } from "@/components/ProductLineHubLinks";
 import { JsonLd } from "@/components/JsonLd";
+import { AcrylicBlockShowcase } from "@/components/AcrylicBlockShowcase";
 import type { ProductLine } from "@/lib/analytics";
 
 const PRODUCT_LINE_SLUGS: EqualProductLineSlug[] = [
@@ -225,17 +226,30 @@ export default async function LocalizedProductLinePage({
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-md">
+            <div
+              className={`relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 shadow-md ${
+                slug === "ip-anime" || slug === "gifts" ? "bg-white p-2" : "bg-slate-100"
+              }`}
+            >
               <WatermarkedMedia
                 srcBase={category.heroImage}
                 alt={localized.name}
                 width={900}
                 height={675}
+                imgClassName={
+                  slug === "ip-anime" || slug === "gifts"
+                    ? "h-full w-full object-contain"
+                    : "h-full w-full object-cover"
+                }
                 priority
               />
             </div>
           </div>
         </div>
+
+        {(slug === "ip-anime" || slug === "gifts") && (
+          <AcrylicBlockShowcase productLine={slug as ProductLine} />
+        )}
 
         <div>
           <h2 className="text-2xl font-extrabold text-slate-950 mb-6">

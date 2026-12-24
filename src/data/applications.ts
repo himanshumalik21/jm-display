@@ -65,7 +65,7 @@ export const APPLICATIONS: ApplicationInfo[] = [
     subtitle: "Thick Optical-Clarity Cast Acrylic Desk Blocks & Recognition Trophies",
     description:
       "10mm to 30mm solid cast acrylic blocks finished with high-speed diamond polishing for gallery-grade depth, paired with magnetic frames and reverse UV photography.",
-    image: "/media/products/single-sku-clear-acrylic-cosmetic-podium",
+    image: "/media/products/freestanding-double-layer-uv-acrylic-art-block",
     thickness: "10mm – 30mm Solid Cast Block",
     finishes: "98% Optical Diamond Polish, Beveled Edges",
     useCases: ["Corporate milestone awards", "Luxury retail brand blocks", "Museum photo frames", "Commemorative plaques"],

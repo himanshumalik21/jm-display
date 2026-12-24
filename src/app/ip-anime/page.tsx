@@ -8,7 +8,7 @@ export const metadata: Metadata = buildPageSeo({
   description:
     "OEM acrylic character standees, double-sided UV keychains, pin badges, clear cards & UV-shielded TCG card display cases from 20 pcs.",
   canonicalPath: "/ip-anime",
-  imagePath: "/media/products/red-4-tier-stepped-collectible-display-stand.webp",
+  imagePath: "/media/products/beveled-15mm-reverse-uv-acrylic-collector-block-detail.webp",
   languages: buildHreflangAlternates("/ip-anime", "/ip-anime").languages,
 });
 

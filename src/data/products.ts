@@ -10,6 +10,7 @@ export interface ProductItem {
   industry: string[];
   image: string; // base path without extension under /media/products/
   alt: string;
+  fit?: "cover" | "contain";
   summary: string;
   specs: {
     thickness: string;
@@ -65,7 +66,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     tagline: "Photo Blocks, Corporate Awards, Keychains, Magnets & Branded Keepsakes",
     description:
       "Diamond-polished cast acrylic awards, thick freestanding photo blocks, holographic keychains, and custom promotional pieces produced with zero-deviation Pantone screen and UV printing.",
-    heroImage: "/media/products/single-sku-clear-acrylic-cosmetic-podium",
+    heroImage: "/media/products/freestanding-double-layer-uv-acrylic-art-block",
     specs: [
       { label: "Finishes", value: "Gloss · Matte · Frosted · Mirror · Holographic · Glitter" },
       { label: "Branding", value: "Reverse UV Print · Silk Screen · Laser Engraving · Epoxy Dome" },
@@ -79,7 +80,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     tagline: "Custom Character Standees, Badges, Clear Cards & TCG Card Display Cases",
     description:
       "Trusted by leading Japanese and global IP studios for complex die-cut character outlines, double-sided white-ink UV printing, and UV-protected graded trading card display cases.",
-    heroImage: "/media/products/red-4-tier-stepped-collectible-display-stand",
+    heroImage: "/media/products/beveled-15mm-reverse-uv-acrylic-collector-block-detail",
     specs: [
       { label: "Tolerance", value: "±0.1mm Precision Laser Contour Cutting" },
       { label: "Print Tech", value: "Double-Sided UV + White Blocking Ink + Holographic Foil" },
@@ -589,6 +590,90 @@ export const PRODUCTS: ProductItem[] = [
       printMethod: "Reverse UV + Silk Screen",
       moq: "20 pcs",
       leadTime: "10–15 business days",
+    },
+  },
+  {
+    slug: "freestanding-double-layer-uv-acrylic-art-block",
+    title: "15mm Freestanding Double-Layer UV Acrylic Art Block (120×80 mm)",
+    categorySlug: "gifts",
+    categoryLabel: "Gifts & Promotional Pieces",
+    material: "Acrylic (PMMA)",
+    structure: "Case & Collectible",
+    industry: ["Gifts", "Anime IP", "Desktop Decor"],
+    image: "/media/products/freestanding-double-layer-uv-acrylic-art-block",
+    alt: "Freestanding 15mm thick optical cast acrylic art block with crystal diamond-polished edges and double-layer reverse UV artwork",
+    fit: "contain",
+    summary:
+      "Solid 120 × 80 × 15 mm optical cast PMMA desk brick featuring independent foreground + background reverse UV ink layers for genuine 3D parallax depth.",
+    specs: {
+      thickness: "15mm Solid Cast PMMA (±0.1–0.2mm)",
+      finish: "4-Side Diamond + Flame Polish",
+      printMethod: "Dual-Layer Reverse UV + White Blocking",
+      moq: "20 pcs",
+      leadTime: "7–12 business days",
+    },
+  },
+  {
+    slug: "beveled-15mm-reverse-uv-acrylic-collector-block-detail",
+    title: "Beveled Diamond-Polished 15mm Collector IP Acrylic Brick",
+    categorySlug: "ip-anime",
+    categoryLabel: "IP & Anime Merchandise",
+    material: "Acrylic (PMMA)",
+    structure: "Case & Collectible",
+    industry: ["Anime & Gaming", "Collectibles", "Retail Merch"],
+    image: "/media/products/beveled-15mm-reverse-uv-acrylic-collector-block-detail",
+    alt: "Macro detail of beveled diamond-polished 15mm cast acrylic IP collector block with vivid reverse UV printing",
+    fit: "contain",
+    summary:
+      "High-definition reverse UV collector brick machined from 100% virgin optical cast acrylic with chamfered light-refracting edges and zero yellowing.",
+    specs: {
+      thickness: "12mm – 20mm Virgin Cast PMMA",
+      finish: "Beveled Optical Diamond Polish",
+      printMethod: "High-Def Reverse UV + White Backing",
+      moq: "20 pcs",
+      leadTime: "7–12 business days",
+    },
+  },
+  {
+    slug: "uv-acrylic-art-block-concert-harp-portrait",
+    title: "Concert Portrait Series Reverse UV Acrylic Art Block",
+    categorySlug: "ip-anime",
+    categoryLabel: "IP & Anime Merchandise",
+    material: "Acrylic (PMMA)",
+    structure: "Case & Collectible",
+    industry: ["Anime & Gaming", "Event Merchandise", "Fan Clubs"],
+    image: "/media/products/uv-acrylic-art-block-concert-harp-portrait",
+    alt: "Vertical portrait anime concert illustration reverse UV printed inside crystal clear cast acrylic collector block",
+    fit: "contain",
+    summary:
+      "Full-color vertical portrait character acrylic brick calibrated for rich shadow depth, metallic foil-look highlights, and crisp signature reproduction.",
+    specs: {
+      thickness: "15mm Optical Cast Acrylic",
+      finish: "Optical Gloss + Protective Film",
+      printMethod: "CMYK+W Reverse UV Flatbed",
+      moq: "20 pcs",
+      leadTime: "7–12 business days",
+    },
+  },
+  {
+    slug: "uv-acrylic-art-block-pastel-pink-split-panel",
+    title: "Dual-Panel Landscape Reverse UV Character Acrylic Brick",
+    categorySlug: "ip-anime",
+    categoryLabel: "IP & Anime Merchandise",
+    material: "Acrylic (PMMA)",
+    structure: "Case & Collectible",
+    industry: ["Anime & Gaming", "Pop-Up Stores", "Gifting"],
+    image: "/media/products/uv-acrylic-art-block-pastel-pink-split-panel",
+    alt: "Horizontal split-panel landscape anime acrylic desk block with layered inset background portrait",
+    fit: "contain",
+    summary:
+      "120 × 80 mm landscape comic-panel acrylic art brick pairing foreground character isolation with inset scene background and opaque white ink backing.",
+    specs: {
+      thickness: "15mm Solid Cast Acrylic",
+      finish: "Optical Diamond Edge Polish",
+      printMethod: "Dual-Layer Reverse UV Printing",
+      moq: "20 pcs",
+      leadTime: "7–12 business days",
     },
   },
 ];

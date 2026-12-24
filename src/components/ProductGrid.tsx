@@ -88,13 +88,19 @@ export function ProductGrid({ initialFilter = "All", items = PRODUCTS }: Product
             transition={{ type: "spring", stiffness: 280, damping: 24 }}
             className="group flex flex-col overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm hover:shadow-xl hover:shadow-slate-900/5 transition-shadow"
           >
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
+            <div
+              className={`relative aspect-[4/3] w-full overflow-hidden ${
+                product.fit === "contain" ? "bg-white p-2" : "bg-slate-100"
+              }`}
+            >
               <WatermarkedMedia
                 srcBase={product.image}
                 alt={product.alt}
                 width={800}
                 height={600}
-                imgClassName="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                imgClassName={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${
+                  product.fit === "contain" ? "object-contain" : "object-cover"
+                }`}
               />
               <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
                 <span className="rounded-full bg-slate-950/80 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-md">
