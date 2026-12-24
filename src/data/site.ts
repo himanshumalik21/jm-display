@@ -14,6 +14,12 @@ export const SITE = {
   whatsappHref: "https://wa.me/8618818871070?text=Hello%20JM%20Display%2C%20I%20would%20like%20a%2024h%20custom%20display%20quote.",
   email: "orders@jm-display.com",
   emailHref: "mailto:orders@jm-display.com",
+  social: {
+    instagramHref: "https://www.instagram.com/jm_display/",
+    instagramHandle: "@jm_display",
+    facebookHref: "https://www.facebook.com/profile.php?id=61597775229318",
+    facebookLabel: "JM Display Facebook",
+  },
   quoteSla: "Quote provided within 24 hours",
   address:
     "Shuibian Village Industrial Park, Jindu Town, Gaoyao District, Zhaoqing City, Guangdong, China",

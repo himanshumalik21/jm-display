@@ -125,6 +125,40 @@ export function Footer() {
                 </a>
               </li>
             </ul>
+            <div className="flex flex-wrap items-center gap-2.5 pt-2">
+              <a
+                href={SITE.social.instagramHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow JM Display on Instagram"
+                onClick={() => {
+                  trackEvent("click_social", { platform: "instagram", location: "footer" });
+                }}
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/90 px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-cyan-500/60 hover:text-white transition-colors"
+              >
+                <svg className="h-4 w-4 text-pink-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+                <span>Instagram ({SITE.social.instagramHandle})</span>
+              </a>
+              <a
+                href={SITE.social.facebookHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow JM Display on Facebook"
+                onClick={() => {
+                  trackEvent("click_social", { platform: "facebook", location: "footer" });
+                }}
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/90 px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-cyan-500/60 hover:text-white transition-colors"
+              >
+                <svg className="h-4 w-4 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+                </svg>
+                <span>Facebook</span>
+              </a>
+            </div>
           </div>
 
           <div>

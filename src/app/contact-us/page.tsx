@@ -84,6 +84,52 @@ export default function ContactUsPage() {
           </div>
           <RfqButton label="Open 24h RFQ Builder" />
         </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <a
+            href={SITE.social.instagramHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-sm hover:border-pink-400 transition-colors"
+          >
+            <div className="flex items-center gap-4">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-pink-50 text-pink-600">
+                <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+              </div>
+              <div>
+                <h2 className="text-sm font-bold text-slate-900">Instagram</h2>
+                <p className="text-base font-extrabold text-pink-600">{SITE.social.instagramHandle}</p>
+                <p className="text-xs text-slate-500">Display product showcases &amp; production updates</p>
+              </div>
+            </div>
+            <span className="text-xs font-semibold text-slate-500">Follow →</span>
+          </a>
+
+          <a
+            href={SITE.social.facebookHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-sm hover:border-sky-400 transition-colors"
+          >
+            <div className="flex items-center gap-4">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-50 text-sky-600">
+                <svg className="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+                </svg>
+              </div>
+              <div>
+                <h2 className="text-sm font-bold text-slate-900">Facebook Page</h2>
+                <p className="text-base font-extrabold text-sky-700">{SITE.brandName} Official</p>
+                <p className="text-xs text-slate-500">Factory announcements, OEM racks &amp; sample builds</p>
+              </div>
+            </div>
+            <span className="text-xs font-semibold text-slate-500">Visit →</span>
+          </a>
+        </div>
       </div>
     </div>
   );

@@ -71,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     name: SITE.companyEn,
     alternateName: [SITE.brandName, SITE.companyCn],
     url: SITE.domain,
+    sameAs: [SITE.social.instagramHref, SITE.social.facebookHref],
     email: SITE.email,
     telephone: SITE.phone,
     foundingDate: "1992",
